@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { ACTIVOS, assetSrc } from '@/lib/catalog/activos'
 
 interface FramedPaintingProps {
   src?: string | null
@@ -9,48 +10,8 @@ interface FramedPaintingProps {
   label?: string | null
   priority?: boolean
   fill?: boolean
-}
-
-const frameStyle: CSSProperties = {
-  background: 'linear-gradient(135deg, #d9bf8a 0%, #b89c64 60%, #8c6b42 100%)',
-  border: '0.5px solid #6b4c2a',
-  boxShadow:
-    '0 1px 2px rgba(60, 40, 20, 0.25), inset 0 0 0 1px rgba(255, 240, 200, 0.35)',
-  boxSizing: 'border-box',
-  display: 'inline-block',
-  padding: '5px',
-}
-
-const imageStyle: CSSProperties = {
-  display: 'block',
-  height: 'auto',
-  objectFit: 'cover',
-  width: '100%',
-}
-
-const placeholderPalettes = {
-  sepia:
-    'radial-gradient(ellipse at 40% 30%, #a08768 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, #3d2a14 0%, transparent 60%), linear-gradient(160deg, #6b4c2a 0%, #3d2a14 100%)',
-  pastoral:
-    'radial-gradient(ellipse at 40% 30%, #8b9b6b 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, #3d2a14 0%, transparent 60%), linear-gradient(160deg, #5a6b3f 0%, #3d2a14 100%)',
-  portrait:
-    'radial-gradient(ellipse at 40% 30%, #b89572 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, #3d2a14 0%, transparent 60%), linear-gradient(160deg, #7a5a3e 0%, #3d2a14 100%)',
-  sky:
-    'radial-gradient(ellipse at 40% 30%, #9bb0c8 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, #3d4a5c 0%, transparent 60%), linear-gradient(160deg, #6b8094 0%, #3d4a5c 100%)',
-  ember:
-    'radial-gradient(ellipse at 40% 30%, #b16040 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, #3d1010 0%, transparent 60%), linear-gradient(160deg, #8b3020 0%, #3d1010 100%)',
-} as const
-
-const labelStyle: CSSProperties = {
-  color: '#3A0F0E',
-  display: 'block',
-  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-  fontSize: '8px',
-  letterSpacing: '0.18em',
-  lineHeight: 1.4,
-  marginTop: '8px',
-  textAlign: 'center',
-  textTransform: 'uppercase',
+  objectPosition?: string
+  ornament?: boolean
 }
 
 export default function FramedPainting({
@@ -58,33 +19,31 @@ export default function FramedPainting({
   alt,
   width = '100%',
   height,
-  tone = 'sepia',
   label = null,
+  objectPosition = 'center',
+  ornament = true,
 }: FramedPaintingProps) {
-  const mediaStyle: CSSProperties = {
-    ...imageStyle,
-    height,
-    width,
+  const artStyle: CSSProperties = {
+    height: height ?? (typeof width === 'number' ? width : 220),
+    width: '100%',
   }
 
   return (
-    <div>
-      <div style={frameStyle}>
+    <figure className="ornament-frame" style={{ width }}>
+      <div className="ornament-frame__art" style={artStyle}>
         {src ? (
-          <img src={src} alt={alt} style={mediaStyle} />
+          <img src={src} alt={alt} style={{ objectPosition }} />
         ) : (
-          <div
-            aria-label={alt}
-            role="img"
-            style={{
-              background: placeholderPalettes[tone],
-              height: height ?? 180,
-              width,
-            }}
-          />
+          <span aria-label={alt} className="ornament-frame__placeholder" role="img" style={artStyle} />
+        )}
+        {ornament && (
+          <>
+            <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" />
+            <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" />
+          </>
         )}
       </div>
-      {label && <span style={labelStyle}>[ {label} ]</span>}
-    </div>
+      {label && <figcaption>{label}</figcaption>}
+    </figure>
   )
 }

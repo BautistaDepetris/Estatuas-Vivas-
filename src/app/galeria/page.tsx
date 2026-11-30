@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import EstatuaHomeCard from '@/components/EstatuaHomeCard';
+import ArchiveGrid from '@/components/editorial/ArchiveGrid';
+import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { getGaleriaPublica } from '@/lib/supabase/queries';
 
 export const dynamic = 'force-dynamic';
@@ -9,61 +9,22 @@ export default async function GaleriaPage() {
 
   return (
     <main className="landing-background page-shell">
-      <div>
-        <header aria-label="Navegacion principal">
-          <Link href="/">
-            <span>SL</span>
-            <span>
-              <span>San Lorenzo</span>
-              <span>Estatuas Vivas</span>
-            </span>
-          </Link>
-          <nav>
-            <Link href="/">Inicio</Link>
-            <Link href="/lugares">El Pueblo</Link>
-            <Link href="/galeria">Galeria</Link>
-          </nav>
-          <span>ES</span>
-        </header>
-
-        <section className="museum-section">
-          <div className="museum-inner">
-            <div className="museum-header">
-              <span className="museum-kicker">/03</span>
-              <span className="museum-header-line" />
-              <span className="museum-label">Archivo Historico</span>
-            </div>
-            <h1 className="museum-title">
-              Galeria
-              <br />
-              Historica.
-            </h1>
-            <p className="museum-lede">
-              Paisajes, patrimonio, devocion y memoria popular reunidos en el archivo de San Lorenzo.
-            </p>
+      <SiteHeader />
+      <section className="museum-section">
+        <div className="museum-inner">
+          <div className="museum-header">
+            <span className="museum-kicker">/02</span>
+            <span className="museum-header-line" />
+            <span className="museum-label">Archivo histórico</span>
           </div>
-        </section>
-
-        <section className="museum-section">
-          <div className="museum-inner">
-            <div className="card-grid">
-              {imagenes.map((imagen) => (
-                <EstatuaHomeCard
-                  slug={imagen.id}
-                  nombre={imagen.titulo}
-                  subtitulo={imagen.categoria}
-                  descripcion={imagen.descripcion}
-                  imagenUrl={imagen.url}
-                  imagenAlt={imagen.titulo}
-                  ctaLabel="Archivo historico"
-                  href="/galeria"
-                  key={imagen.id}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
+          <h1 className="museum-title">Galería histórica.</h1>
+          <p className="museum-lede">
+            Paisajes, patrimonio y memoria popular reunidos en el archivo de San Lorenzo.
+          </p>
+          <ArchiveGrid items={imagenes} />
+        </div>
+      </section>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
+import { mediosDeEstatua, assetSrc } from '@/lib/catalog/activos'
 import { Estatua } from '@/types'
 import FramedPainting from './FramedPainting'
 
@@ -8,47 +8,31 @@ interface EstatuaCardProps {
   tone?: 'portrait' | 'ember'
 }
 
-const ctaStyle: CSSProperties = {
-  color: '#3A0F0E',
-  display: 'inline-flex',
-  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-  fontSize: '10px',
-  fontWeight: 500,
-  gap: '10px',
-  letterSpacing: '0.22em',
-  textTransform: 'uppercase',
+function resumen(texto: string) {
+  const limpio = texto.replace(/\s+/g, ' ').trim()
+  if (limpio.length <= 150) return limpio
+  const corte = limpio.slice(0, 150)
+  const espacio = corte.lastIndexOf(' ')
+  return `${corte.slice(0, espacio > 80 ? espacio : 150)}…`
 }
 
-export default function EstatuaCard({
-  estatua,
-  tone = 'portrait',
-}: EstatuaCardProps) {
-  const imagen = estatua.imagenes[0]
-  const kicker = estatua.subtitulo.split('Â·')[0]?.trim() || estatua.subtitulo
-  const descripcion =
-    estatua.slug === 'cura-brochero'
-      ? 'Recorrio las sierras cordobesas a mula, llevando fe y escuela a los mas olvidados de la tierra.'
-      : estatua.capitulos[0]?.texto ?? estatua.frase
+export default function EstatuaCard({ estatua }: EstatuaCardProps) {
+  const medios = mediosDeEstatua(estatua.slug)
+  const kicker = estatua.subtitulo.split('·')[0]?.trim() || estatua.subtitulo
+  const descripcion = resumen(estatua.capitulos[0]?.texto || estatua.frase)
 
   return (
-    <Link href={`/estatuas/${estatua.slug}`}>
-      <article>
-        <FramedPainting
-          src={imagen?.url}
-          alt={imagen?.titulo ?? estatua.nombre}
-          height={240}
-          tone={tone}
-          label={`${estatua.nombre} - archivo`}
-        />
-        <div>
-          <p>{kicker}</p>
-          <h3>{estatua.nombre}</h3>
-          <p>{descripcion}</p>
-          <span style={ctaStyle}>
-            Ver mas <span aria-hidden="true">-&gt;</span>
-          </span>
-        </div>
-      </article>
+    <Link className="statue-card" href={`/estatuas/${estatua.slug}`}>
+      <FramedPainting
+        src={assetSrc(medios.src)}
+        alt={`Modelo de la estatua de ${estatua.nombre}`}
+        height={320}
+        objectPosition={medios.posicion}
+      />
+      <p className="statue-card__kicker">{kicker}</p>
+      <h3>{estatua.nombre}</h3>
+      <p>{descripcion}</p>
+      <span className="statue-card__cta">Entrar al relato</span>
     </Link>
   )
 }

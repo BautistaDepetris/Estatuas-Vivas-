@@ -1,26 +1,35 @@
-import EditorialImageCard from './EditorialImageCard';
-interface ArchiveGridItem {
-    categoria?: string | null;
-    descripcion?: string | null;
-    id?: string;
-    titulo: string;
-    url?: string | null;
+import FramedPainting from '@/components/estatua/FramedPainting'
+
+export interface ArchiveGridItem {
+  categoria?: string | null
+  descripcion?: string | null
+  id?: string
+  titulo: string
+  url?: string | null
 }
+
+export function ArchiveItem({ categoria, descripcion, titulo, url }: ArchiveGridItem) {
+  return (
+    <article className="archive-item">
+      <FramedPainting src={url} alt={titulo} height={210} />
+      {categoria && <p className="archive-item__cat">{categoria}</p>}
+      <h3>{titulo}</h3>
+      {descripcion && <p>{descripcion}</p>}
+    </article>
+  )
+}
+
 interface ArchiveGridProps {
-    items: ArchiveGridItem[];
+  items: ArchiveGridItem[]
 }
+
 export default function ArchiveGrid({ items }: ArchiveGridProps) {
-    if (!items.length)
-        return null;
-    return (<div>
-      {items.map((item, index) => (<EditorialImageCard
-          alt={item.titulo}
-          descripcion={item.descripcion}
-          imageHeight={200}
-          imageUrl={item.url}
-          key={item.id ?? `${item.url}-${index}`}
-          kicker={item.categoria}
-          titulo={item.titulo}
-        />))}
-    </div>);
+  if (!items.length) return null
+  return (
+    <div className="archive-grid">
+      {items.map((item, index) => (
+        <ArchiveItem key={item.id ?? `${item.titulo}-${index}`} {...item} />
+      ))}
+    </div>
+  )
 }

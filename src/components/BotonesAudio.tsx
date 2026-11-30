@@ -9,10 +9,8 @@ import './BotonesAudio.css';
  *
  * Estados: idle / playing (glyph play↔pausa, ecualizador, barra de progreso).
  *
- * ⚠️ La reproducción es DEMO (timers que simulan el progreso), igual que el
- * mockup. En producción reemplazá los timers por un <audio> real y actualizá
- * el progreso con (audio.currentTime / audio.duration). Pasá las URLs reales
- * vía props (no se hardcodean datos acá).
+ * Las pistas llegan por props, desde el catálogo. Si la pista trae `url`,
+ * el progreso sale del elemento <audio>. Si no hay archivo, no se simula.
  */
 
 /* Glyph play (triángulo) / pausa (dos barras) — CSS puro, color = currentColor */
@@ -31,7 +29,7 @@ function Glyph({ playing }: { playing: boolean }) {
 export interface AudioHeroProps {
   /** Eyebrow superior. Default "Relato principal". */
   kicker?: string;
-  /** Título del relato (Playfair italic). */
+  /** Título del relato (Cormorant Garamond italic). */
   titulo: string;
   /** Texto de duración / tipo, ej: "02:14 · narración". */
   duracion: string;
@@ -72,6 +70,7 @@ export interface AudioTrack {
   titulo: string;
   sub: string;
   duracion: string;
+  url?: string | null;
 }
 export interface AudioTracksProps {
   tracks: AudioTrack[];
@@ -79,24 +78,34 @@ export interface AudioTracksProps {
 export function AudioTracks({ tracks }: AudioTracksProps) {
   const [active, setActive] = useState<number | null>(null);
   const [progress, setProgress] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    if (active === null) {
-      setProgress(0);
+    const actual = audioRef.current;
+    return () => {
+      actual?.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (active === null || !tracks[active]?.url) {
+      audio.pause();
       return;
     }
-    setProgress(0);
-    timer.current = setInterval(() => {
-      // DEMO: loop de progreso. Reemplazar por audio.currentTime/duration.
-      setProgress((p) => (p >= 100 ? 0 : p + 0.7));
-    }, 200);
-    return () => {
-      if (timer.current) clearInterval(timer.current);
-    };
-  }, [active]);
+    const pista = tracks[active];
+    if (!pista?.url) return;
+    if (audio.src !== new URL(pista.url, window.location.origin).href) {
+      audio.src = pista.url;
+    }
+    audio.play().catch(() => undefined);
+  }, [active, tracks]);
 
-  const toggle = (i: number) => setActive((cur) => (cur === i ? null : i));
+  const toggle = (i: number) => {
+    setProgress(0);
+    setActive((cur) => (cur === i ? null : i));
+  };
 
   return (
     <div className="tracks">
@@ -117,7 +126,7 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
             </div>
             <div className="info">
               <div className="ti">{t.titulo}</div>
-              <div className="sub">{t.sub}</div>
+              <div className="sub">{t.url ? t.sub : 'Todavía no hay archivo de audio'}</div>
               <div className="eq">
                 <i />
                 <i />
@@ -131,6 +140,15 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
           </div>
         );
       })}
+      <audio
+        ref={audioRef}
+        preload="none"
+        onTimeUpdate={(event) => {
+          const audio = event.currentTarget;
+          setProgress(audio.duration ? (audio.currentTime / audio.duration) * 100 : 0);
+        }}
+        onEnded={() => setActive(null)}
+      />
     </div>
   );
 }

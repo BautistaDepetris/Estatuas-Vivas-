@@ -1,42 +1,36 @@
-import Link from 'next/link';
-import BotonVolver from '@/components/BotonVolver';
-import { Estatua } from '@/types';
-import Butterfly from './Butterfly';
-import HeroLivingVideo from './HeroLivingVideo';
+import BotonVolver from '@/components/BotonVolver'
+import { assetSrc, mediosDeEstatua } from '@/lib/catalog/activos'
+import { Estatua } from '@/types'
+import HeroLivingVideo from './HeroLivingVideo'
 
 interface HeroSectionProps {
-    estatua: Estatua;
+  estatua: Estatua
 }
 
 export default function HeroSection({ estatua }: HeroSectionProps) {
-    const imagen = estatua.imagenes[0];
-    const partesSubtitulo = estatua.subtitulo.split('Â·').map((parte) => parte.trim());
-    const kicker = partesSubtitulo[0] || estatua.subtitulo;
-    const detalle = partesSubtitulo.slice(1).join(' Â· ');
-    const videoSrc = `/videos/${estatua.slug}.mp4`;
-    return (<section>
-      <div>
-        <HeroLivingVideo src={videoSrc} fallbackSrc={imagen?.url} fallbackAlt={imagen?.titulo ?? estatua.nombre}/>
+  const medios = mediosDeEstatua(estatua.slug)
+  const partes = estatua.subtitulo.split('·').map((parte) => parte.trim())
+  const kicker = partes[0] || estatua.subtitulo
+  const detalle = partes.slice(1).join(' · ')
+
+  return (
+    <section className="statue-hero">
+      <div className="statue-hero__back">
+        <BotonVolver variant="ghost-dark" label="Volver al inicio" href="/" />
       </div>
-      <div />
-      <Link aria-label="Volver al inicio" href="/">
-        Ã—
-      </Link>
-      <BotonVolver variant="solid" label="Volver al inicio" href="/" />
-      <div>
-        <p>
-          {kicker}
-        </p>
-        <h1>
-          {estatua.nombre.split(' ').map((part) => (<span key={part}>
-              {part}
-              <br />
-            </span>))}
-        </h1>
-        <p>
-          {detalle || estatua.nombre}
-        </p>
+      <div className="statue-hero__layout">
+        <HeroLivingVideo
+          src={assetSrc(medios.video)}
+          poster={assetSrc(medios.src)}
+          posterPosition={medios.posicion}
+          nombre={estatua.nombre}
+        />
+        <div className="statue-hero__copy">
+          <p className="statue-hero__kicker">{kicker}</p>
+          <h1>{estatua.nombre}</h1>
+          <p className="statue-hero__meta">{detalle || 'San Lorenzo · Córdoba'}</p>
+        </div>
       </div>
-      <Butterfly />
-    </section>);
+    </section>
+  )
 }

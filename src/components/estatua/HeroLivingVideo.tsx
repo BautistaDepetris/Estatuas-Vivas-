@@ -1,39 +1,76 @@
-'use client';
-import { useRef, useState } from 'react';
-import FramedPainting from './FramedPainting';
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { ACTIVOS, assetSrc } from '@/lib/catalog/activos'
+
 interface HeroLivingVideoProps {
-    src: string;
-    fallbackSrc?: string | null;
-    fallbackAlt: string;
+  src: string
+  poster: string
+  posterPosition?: string
+  nombre: string
 }
-export default function HeroLivingVideo({ src, fallbackSrc, fallbackAlt }: HeroLivingVideoProps) {
-    const videoRef = useRef<HTMLVideoElement | null>(null);
-    const loopStartRef = useRef<number | null>(null);
-    const [videoOk, setVideoOk] = useState(true);
-    const [visible, setVisible] = useState(true);
-    const [looping, setLooping] = useState(false);
-    const prepararLoop = () => {
-        const video = videoRef.current;
-        if (!video || !Number.isFinite(video.duration))
-            return;
-        loopStartRef.current = Math.max(video.duration - 2, 0);
-    };
-    const revisarTiempo = () => {
-        const video = videoRef.current;
-        const loopStart = loopStartRef.current;
-        if (!video || loopStart === null || looping || video.currentTime < loopStart)
-            return;
-        setLooping(true);
-        setVisible(false);
-        window.setTimeout(() => {
-            video.currentTime = loopStart;
-            video.play().catch(() => undefined);
-            setVisible(true);
-            window.setTimeout(() => setLooping(false), 500);
-        }, 500);
-    };
-    if (!videoOk) {
-        return (<FramedPainting src={fallbackSrc} alt={fallbackAlt} height="100%" tone="portrait" fill priority/>);
+
+export default function HeroLivingVideo({
+  src,
+  poster,
+  posterPosition = 'center',
+  nombre,
+}: HeroLivingVideoProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const [playing, setPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) video.pause()
+  }, [])
+
+  const toggle = () => {
+    const video = videoRef.current
+    if (!video || failed) return
+    if (video.paused) {
+      video.play().then(() => setPlaying(true)).catch(() => setFailed(true))
+      return
     }
-    return (<video ref={videoRef} src={src} autoPlay muted playsInline preload="auto" onLoadedMetadata={prepararLoop} onTimeUpdate={revisarTiempo} onError={() => setVideoOk(false)}/>);
+    video.pause()
+    setPlaying(false)
+  }
+
+  return (
+    <div className={`ornament-frame living-video ${playing ? 'is-playing' : ''}`}>
+      <div className="ornament-frame__art">
+        <img
+          className="living-video__poster"
+          src={poster}
+          alt=""
+          style={{ objectPosition: posterPosition }}
+        />
+        {!failed && (
+          <video
+            ref={videoRef}
+            className="living-video__media"
+            src={src}
+            playsInline
+            preload="metadata"
+            loop
+            onPause={() => setPlaying(false)}
+            onPlay={() => setPlaying(true)}
+            onError={() => setFailed(true)}
+          />
+        )}
+        <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" />
+        <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" />
+        <button
+          className={`video-play ${playing ? 'is-playing' : ''}`}
+          type="button"
+          onClick={toggle}
+          aria-label={playing ? `Pausar el video de ${nombre}` : `Reproducir el video de ${nombre}`}
+        >
+          <span>{failed ? 'Video no disponible' : playing ? 'Pausar' : 'Reproducir'}</span>
+        </button>
+      </div>
+    </div>
+  )
 }
