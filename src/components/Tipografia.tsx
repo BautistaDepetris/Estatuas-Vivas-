@@ -9,7 +9,7 @@ import './typography.css';
  * .c-brown-soft / .c-red). Aplicalas en cualquier parte de la app.
  *
  * Familias:
- *   - Títulos:  Playfair Display · Italic (.display / .title / .subtitle)
+ *   - Títulos:  Cormorant Garamond · Italic (.display / .title / .subtitle)
  *   - Cuerpo/etiquetas: Inter (.label / .body / .small)
  *   - Specs/numeración: JetBrains Mono
  *
@@ -22,12 +22,12 @@ export default function Tipografia() {
       <header className="doc-head">
         <div className="eyebrow">Sistema · Tipografía</div>
         <h1>Voz tipográfica</h1>
-        <p>Playfair Display para títulos, Inter para etiquetas y cuerpo. Cada estilo vive en crema sobre negro o en marrón antiguo sobre papel.</p>
+        <p>Cormorant Garamond para títulos, Inter para etiquetas y cuerpo. El papel es crema y el acento es rojo museo.</p>
       </header>
 
       {/* 01 · Títulos */}
       <section className="group">
-        <div className="group__label"><span className="n">01</span><span className="t">Títulos</span><span className="spec">Playfair Display · Italic</span></div>
+        <div className="group__label"><span className="n">01</span><span className="t">Títulos</span><span className="spec">Cormorant Garamond · Italic</span></div>
         <div className="variant">
           <div className="variant__tag"><span className="dot cream" />Crema #F5EDD8 · sobre negro</div>
           <div className="panel"><div className="display c-cream">Sierras al Atardecer</div></div>
@@ -40,7 +40,7 @@ export default function Tipografia() {
 
       {/* 02 · Subtítulos */}
       <section className="group">
-        <div className="group__label"><span className="n">02</span><span className="t">Subtítulos</span><span className="spec">Playfair · 27 / 19px</span></div>
+        <div className="group__label"><span className="n">02</span><span className="t">Subtítulos</span><span className="spec">Cormorant · 27 / 19px</span></div>
         <div className="variant">
           <div className="variant__tag"><span className="dot cream" />Crema · sobre negro</div>
           <div className="panel">

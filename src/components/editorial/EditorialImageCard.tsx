@@ -53,7 +53,7 @@ const kickerStyle: CSSProperties = {
 
 const titleStyle: CSSProperties = {
   color: '#3A0F0E',
-  fontFamily: "'Playfair Display', Georgia, serif",
+  fontFamily: "var(--font-display), 'Cormorant Garamond', Georgia, serif",
   fontSize: '26px',
   fontStyle: 'italic',
   fontWeight: 400,
