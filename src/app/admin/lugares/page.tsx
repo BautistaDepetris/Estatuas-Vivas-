@@ -12,28 +12,28 @@ const LUGARES_INICIALES: LugarPueblo[] = [
     {
         id: '1',
         nombre: 'Capilla Brochero',
-        descripcion: 'El recinto donde oficio sus ultimas misas. Patrimonio historico provincial desde 1983.',
+        descripcion: 'El recinto donde ofició sus últimas misas. Patrimonio histórico provincial desde 1983.',
         categoria: 'Patrimonio Religioso',
         imagen_url: '',
     },
     {
         id: '2',
         nombre: 'Iglesia San Lorenzo',
-        descripcion: 'El edificio historico del pueblo, epicentro de la devocion desde 1887.',
+        descripcion: 'El edificio histórico del pueblo, epicentro de la devoción desde 1887.',
         categoria: 'Patrimonio Religioso',
         imagen_url: '',
     },
     {
         id: '3',
         nombre: 'Plaza Central',
-        descripcion: 'El corazon civico de Villa San Lorenzo desde su fundacion.',
-        categoria: 'Espacio Publico',
+        descripcion: 'El corazón cívico de San Lorenzo desde su fundación.',
+        categoria: 'Espacio público',
         imagen_url: '',
     },
     {
         id: '4',
         nombre: 'Sendero de las Sierras',
-        descripcion: 'El camino que Brochero recorrio innumerables veces.',
+        descripcion: 'El camino que Brochero recorrió innumerables veces.',
         categoria: 'Naturaleza',
         imagen_url: '',
     },
@@ -49,7 +49,7 @@ export default function AdminLugaresPage() {
         setForm({ nombre: '', descripcion: '', categoria: '', imagen_url: '' });
         setMostrarFormulario(false);
     };
-    return (<section>
+    return (<section className="admin-page">
       <div>
         <div>
           <p>

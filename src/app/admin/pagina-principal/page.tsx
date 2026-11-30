@@ -61,27 +61,17 @@ export default function AdminPaginaPrincipalPage() {
     const [mensaje, setMensaje] = useState('');
     const [error, setError] = useState('');
     const [cargando, setCargando] = useState(true);
-    const [fotoPreview, setFotoPreview] = useState<string | null>(null);
-    const [lugarPreview, setLugarPreview] = useState<string | null>(null);
+    const fotoPreview = useMemo(() => (fotoForm.archivo ? URL.createObjectURL(fotoForm.archivo) : null), [fotoForm.archivo]);
+    const lugarPreview = useMemo(() => (lugarForm.archivo ? URL.createObjectURL(lugarForm.archivo) : null), [lugarForm.archivo]);
     const supabase = useMemo(() => createClient(), []);
     useEffect(() => {
-        if (!fotoForm.archivo) {
-            setFotoPreview(null);
-            return;
-        }
-        const previewUrl = URL.createObjectURL(fotoForm.archivo);
-        setFotoPreview(previewUrl);
-        return () => URL.revokeObjectURL(previewUrl);
-    }, [fotoForm.archivo]);
+        if (!fotoPreview) return;
+        return () => URL.revokeObjectURL(fotoPreview);
+    }, [fotoPreview]);
     useEffect(() => {
-        if (!lugarForm.archivo) {
-            setLugarPreview(null);
-            return;
-        }
-        const previewUrl = URL.createObjectURL(lugarForm.archivo);
-        setLugarPreview(previewUrl);
-        return () => URL.revokeObjectURL(previewUrl);
-    }, [lugarForm.archivo]);
+        if (!lugarPreview) return;
+        return () => URL.revokeObjectURL(lugarPreview);
+    }, [lugarPreview]);
     useEffect(() => {
         async function cargarDatos() {
             if (!supabase) {
@@ -118,7 +108,7 @@ export default function AdminPaginaPrincipalPage() {
         }
         cargarDatos();
     }, [supabase]);
-    const avisarGuardado = (texto = 'Guardado ✓') => {
+    const avisarGuardado = (texto = 'Guardado.') => {
         setError('');
         setMensaje(texto);
         window.setTimeout(() => setMensaje(''), 1800);
@@ -162,7 +152,6 @@ export default function AdminPaginaPrincipalPage() {
                 throw insertError;
             setFotos((prev) => [...prev, { id: String(data.id), ...nuevaFoto }]);
             setFotoForm({ archivo: null, titulo: '', descripcion: '', categoria: '' });
-            setFotoPreview(null);
             event.currentTarget.reset();
             avisarGuardado();
         }
@@ -179,7 +168,7 @@ export default function AdminPaginaPrincipalPage() {
             }
         }
         setFotos((prev) => prev.filter((item) => item.id !== foto.id));
-        avisarGuardado('Foto eliminada ✓');
+        avisarGuardado('Foto eliminada.');
     };
     const guardarLugar = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -217,7 +206,6 @@ export default function AdminPaginaPrincipalPage() {
                 setLugares((prev) => [...prev, { id: String(data.id), ...payload }]);
             }
             setLugarForm({ archivo: null, nombre: '', descripcion: '', categoria: '', imagen_url: null });
-            setLugarPreview(null);
             setEditandoLugarId(null);
             event.currentTarget.reset();
             avisarGuardado();
@@ -245,9 +233,9 @@ export default function AdminPaginaPrincipalPage() {
             }
         }
         setLugares((prev) => prev.filter((item) => item.id !== lugar.id));
-        avisarGuardado('Lugar eliminado ✓');
+        avisarGuardado('Lugar eliminado.');
     };
-    return (<section>
+    return (<section className="admin-page">
       <header>
         <p>
           <span />

@@ -53,27 +53,17 @@ export default function AdminEstatuaEditorPage({ params }: AdminEstatuaEditorPag
     const [error, setError] = useState('');
     const [cargando, setCargando] = useState(true);
     const [noEncontrada, setNoEncontrada] = useState(false);
-    const [fotoPreview, setFotoPreview] = useState<string | null>(null);
-    const [lugarPreview, setLugarPreview] = useState<string | null>(null);
+    const fotoPreview = useMemo(() => (fotoForm.archivo ? URL.createObjectURL(fotoForm.archivo) : null), [fotoForm.archivo]);
+    const lugarPreview = useMemo(() => (lugarForm.archivo ? URL.createObjectURL(lugarForm.archivo) : null), [lugarForm.archivo]);
     const supabase = useMemo(() => createClient(), []);
     useEffect(() => {
-        if (!fotoForm.archivo) {
-            setFotoPreview(null);
-            return;
-        }
-        const previewUrl = URL.createObjectURL(fotoForm.archivo);
-        setFotoPreview(previewUrl);
-        return () => URL.revokeObjectURL(previewUrl);
-    }, [fotoForm.archivo]);
+        if (!fotoPreview) return;
+        return () => URL.revokeObjectURL(fotoPreview);
+    }, [fotoPreview]);
     useEffect(() => {
-        if (!lugarForm.archivo) {
-            setLugarPreview(null);
-            return;
-        }
-        const previewUrl = URL.createObjectURL(lugarForm.archivo);
-        setLugarPreview(previewUrl);
-        return () => URL.revokeObjectURL(previewUrl);
-    }, [lugarForm.archivo]);
+        if (!lugarPreview) return;
+        return () => URL.revokeObjectURL(lugarPreview);
+    }, [lugarPreview]);
     useEffect(() => {
         async function cargarEstatua() {
             const capitulosMock = (estatuaMock?.capitulos ?? []).slice(0, 7).map((capitulo, index) => ({
@@ -154,7 +144,7 @@ export default function AdminEstatuaEditorPage({ params }: AdminEstatuaEditorPag
         }
         cargarEstatua();
     }, [estatuaMock, slug, supabase]);
-    const avisarGuardado = (texto = 'Guardado ✓') => {
+    const avisarGuardado = (texto = 'Guardado.') => {
         setError('');
         setMensaje(texto);
         window.setTimeout(() => setMensaje(''), 1800);
@@ -261,7 +251,6 @@ export default function AdminEstatuaEditorPage({ params }: AdminEstatuaEditorPag
                 throw insertError;
             setFotos((prev) => [...prev, { id: String(data.id), url, titulo: nuevaFoto.titulo, descripcion: nuevaFoto.descripcion, categoria: nuevaFoto.categoria, orden: nuevaFoto.orden }]);
             setFotoForm({ archivo: null, titulo: '', descripcion: '', categoria: '' });
-            setFotoPreview(null);
             event.currentTarget.reset();
             avisarGuardado();
         }
@@ -278,7 +267,7 @@ export default function AdminEstatuaEditorPage({ params }: AdminEstatuaEditorPag
             }
         }
         setFotos((prev) => prev.filter((item) => item.id !== foto.id));
-        avisarGuardado('Foto eliminada ✓');
+        avisarGuardado('Foto eliminada.');
     };
     const agregarLugar = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -324,7 +313,6 @@ export default function AdminEstatuaEditorPage({ params }: AdminEstatuaEditorPag
                 },
             ]);
             setLugarForm({ archivo: null, nombre: '', descripcion: '', categoria: '' });
-            setLugarPreview(null);
             event.currentTarget.reset();
             avisarGuardado();
         }
@@ -341,15 +329,15 @@ export default function AdminEstatuaEditorPage({ params }: AdminEstatuaEditorPag
             }
         }
         setLugares((prev) => prev.filter((item) => item.id !== lugar.id));
-        avisarGuardado('Lugar eliminado ✓');
+        avisarGuardado('Lugar eliminado.');
     };
     if (noEncontrada) {
-        return (<section>
+        return (<section className="admin-page">
         <h1>No encontramos esa estatua.</h1>
         <BotonVolver variant="solid" label="Volver" href="/admin/estatuas" />
       </section>);
     }
-    return (<section>
+    return (<section className="admin-page">
       <header>
         <BotonVolver variant="solid" label="Volver a estatuas" href="/admin/estatuas" />
         <h1>{tituloEstatua}</h1>
