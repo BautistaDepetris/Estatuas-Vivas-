@@ -1,7 +1,50 @@
-// Datos de muestra: estatuas de Villa San Lorenzo, Córdoba.
+// Datos de muestra: estatuas de San Lorenzo, Córdoba.
 // Se usan cuando no hay conexión a Supabase configurada.
+// Los audios salen de acá: la página no hardcodea pistas.
 
-import { Estatua } from '@/types'
+import { Estatua, PistaAudio } from '@/types'
+
+const AUDIOS_BROCHERO: PistaAudio[] = [
+  {
+    titulo: 'El santo cuenta su historia',
+    subtitulo: 'Relato en primera persona',
+    duracion: '02:14',
+    url: null,
+  },
+  {
+    titulo: 'Historia del pueblo',
+    subtitulo: 'San Lorenzo y sus caminos',
+    duracion: '01:48',
+    url: null,
+  },
+  {
+    titulo: 'Los fundadores',
+    subtitulo: 'Memoria de la comunidad',
+    duracion: '01:36',
+    url: null,
+  },
+]
+
+const AUDIOS_LORENZO: PistaAudio[] = [
+  {
+    titulo: 'El mártir cuenta su historia',
+    subtitulo: 'Relato en primera persona',
+    duracion: '02:08',
+    url: null,
+  },
+  {
+    titulo: 'El nombre del pueblo',
+    subtitulo: 'Cómo San Lorenzo eligió a su patrono',
+    duracion: '01:42',
+    url: null,
+  },
+  {
+    titulo: 'La fiesta y la devoción',
+    subtitulo: 'El 10 de agosto en el pueblo',
+    duracion: '01:30',
+    url: null,
+  },
+]
 
 export const ESTATUAS_MOCK: Estatua[] = [
   {
@@ -11,6 +54,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
     subtitulo: 'Santo de los Caminos · 1840-1914',
     frase: 'La religión no se predica, se vive.',
     audio_url: null,
+    audios: AUDIOS_BROCHERO,
     activa: true,
     orden: 1,
     visitas: 214,
@@ -132,6 +176,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
     subtitulo: 'Patrono del Pueblo · Mártir Romano',
     frase: 'Dame la gracia de saber sufrir.',
     audio_url: null,
+    audios: AUDIOS_LORENZO,
     activa: true,
     orden: 2,
     visitas: 178,
@@ -155,7 +200,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       {
         titulo: 'Su Nombre en el Pueblo',
         texto:
-          'Villa San Lorenzo tomó su nombre de este mártir romano cuando los primeros pobladores eligieron a un patrono para la naciente comunidad.',
+          'San Lorenzo tomó su nombre de este mártir romano cuando los primeros pobladores eligieron a un patrono para la comunidad.',
       },
       {
         titulo: 'Su Devoción',
@@ -207,7 +252,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       {
         url: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&q=80',
         titulo: 'Verde del Valle',
-        descripcion: 'El paisaje que rodea la vida cotidiana de Villa San Lorenzo.',
+        descripcion: 'El paisaje que rodea la vida cotidiana de San Lorenzo.',
         categoria: 'Naturaleza',
       },
       {
@@ -231,7 +276,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       },
       {
         nombre: 'Plaza Central',
-        descripcion: 'El corazón cívico de Villa San Lorenzo desde su fundación.',
+        descripcion: 'El corazón cívico de San Lorenzo desde su fundación.',
         categoria: 'Espacio Público',
       },
       {

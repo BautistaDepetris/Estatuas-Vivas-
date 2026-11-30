@@ -120,7 +120,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
   }
 
   if (!supabaseConfigurado()) {
-    return emptyData
+    return resumenAdmin(ESTATUAS_MOCK)
   }
 
   try {
@@ -156,11 +156,7 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
       lugares: ordenarPorOrden(estatua.lugares),
     }))
 
-    return {
-      estatuas,
-      totalImagenes: estatuas.reduce((acc, estatua) => acc + estatua.imagenes.length, 0),
-      totalVisitas: estatuas.reduce((acc, estatua) => acc + estatua.visitas, 0),
-    }
+    return resumenAdmin(estatuas)
   } catch (err) {
     console.error('[getAdminDashboardData] Error al consultar Supabase:', err)
     return emptyData
@@ -233,12 +229,22 @@ export async function getLugaresPueblo(): Promise<LugarPueblo[]> {
   }
 }
 
+function resumenAdmin(estatuas: Estatua[]): AdminDashboardData {
+  return {
+    estatuas,
+    totalImagenes: estatuas.reduce((acc, estatua) => acc + estatua.imagenes.length, 0),
+    totalVisitas: estatuas.reduce((acc, estatua) => acc + estatua.visitas, 0),
+  }
+}
+
 function completarEstatuaConFallback(estatua: Estatua, mock: Estatua | null): Estatua {
   return {
     ...estatua,
     capitulos: ordenarPorOrden(estatua.capitulos).length ? ordenarPorOrden(estatua.capitulos) : mock?.capitulos ?? [],
     imagenes: ordenarPorOrden(estatua.imagenes).length ? ordenarPorOrden(estatua.imagenes) : mock?.imagenes ?? [],
     lugares: ordenarPorOrden(estatua.lugares).length ? ordenarPorOrden(estatua.lugares) : mock?.lugares ?? [],
+    audios: estatua.audios?.length ? estatua.audios : mock?.audios ?? [],
+    audio_url: estatua.audio_url ?? mock?.audio_url ?? null,
   }
 }
 
