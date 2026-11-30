@@ -85,9 +85,10 @@ p { margin: 0; }
   min-height: 100vh;
   background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(245, 237, 216, 0.9), rgba(245, 237, 216, 0.94)),
-    url('/assets/paper.png');
-  background-size: auto, 780px;
+    radial-gradient(rgba(108, 76, 42, 0.045) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(28, 16, 8, 0.03) 0.6px, transparent 0.7px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 4px;
 }
 
 .page-shell { width: 100%; overflow-x: hidden; }
@@ -445,6 +446,13 @@ p { margin: 0; }
   transition: opacity 700ms var(--ease-out);
 }
 .living-video.is-playing .living-video__poster { opacity: 0; }
+.living-video .ornament-frame__sides,
+.living-video .ornament-frame__bars { opacity: 0; }
+.living-video.is-framed .ornament-frame__sides,
+.living-video.is-framed .ornament-frame__bars {
+  opacity: 1;
+  transition: opacity 480ms var(--ease-out);
+}
 .video-play {
   position: absolute;
   inset: 0;

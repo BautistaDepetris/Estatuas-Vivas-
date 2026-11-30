@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ACTIVOS, assetSrc } from '@/lib/catalog/activos'
 
 interface HeroLivingVideoProps {
@@ -17,51 +17,62 @@ export default function HeroLivingVideo({
   nombre,
 }: HeroLivingVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
+  const pedido = useRef(false)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) video.pause()
-  }, [])
+  const [marcos, setMarcos] = useState(false)
 
   const toggle = () => {
     const video = videoRef.current
     if (!video || failed) return
+
+    if (!pedido.current) {
+      pedido.current = true
+      video.preload = 'none'
+      video.src = src
+      video.play().then(() => setPlaying(true)).catch(() => setFailed(true))
+      return
+    }
+
     if (video.paused) {
       video.play().then(() => setPlaying(true)).catch(() => setFailed(true))
       return
     }
+
     video.pause()
     setPlaying(false)
   }
 
   return (
-    <div className={`ornament-frame living-video ${playing ? 'is-playing' : ''}`}>
+    <div className={`ornament-frame living-video ${playing ? 'is-playing' : ''} ${marcos ? 'is-framed' : ''}`}>
       <div className="ornament-frame__art">
         <img
           className="living-video__poster"
           src={poster}
-          alt=""
+          alt={`Estatua de ${nombre}`}
           style={{ objectPosition: posterPosition }}
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setMarcos(true)}
         />
         {!failed && (
           <video
             ref={videoRef}
             className="living-video__media"
-            src={src}
             playsInline
-            preload="metadata"
+            preload="none"
             loop
             onPause={() => setPlaying(false)}
             onPlay={() => setPlaying(true)}
             onError={() => setFailed(true)}
           />
         )}
-        <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" />
-        <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" />
+        {marcos && (
+          <>
+            <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" decoding="async" />
+            <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" decoding="async" />
+          </>
+        )}
         <button
           className={`video-play ${playing ? 'is-playing' : ''}`}
           type="button"

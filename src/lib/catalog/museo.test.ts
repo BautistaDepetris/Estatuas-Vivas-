@@ -57,6 +57,16 @@ describe('catálogo', () => {
     expect(texto).toContain('San Lorenzo')
   })
 
+  it('muestra el afiche y no pide el video hasta el gesto', () => {
+    const video = readFileSync(path.join(raiz, 'src/components/estatua/HeroLivingVideo.tsx'), 'utf8')
+    const fondo = readFileSync(path.join(raiz, 'src/app/globals.css'), 'utf8')
+    expect(video).toContain('preload="none"')
+    expect(video).toContain('fetchPriority="high"')
+    expect(video).not.toContain('src={src}')
+    expect(video).toContain('video.src = src')
+    expect(fondo).not.toContain("url('/assets/paper.png')")
+  })
+
   it('la página de la estatua no hardcodea las pistas', () => {
     const pagina = readFileSync(path.join(raiz, 'src/app/estatuas/[slug]/page.tsx'), 'utf8')
     expect(pagina).not.toContain('El Santo cuenta su historia')

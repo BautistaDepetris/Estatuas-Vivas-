@@ -22,6 +22,7 @@ export default function FramedPainting({
   label = null,
   objectPosition = 'center',
   ornament = true,
+  priority = false,
 }: FramedPaintingProps) {
   const artStyle: CSSProperties = {
     height: height ?? (typeof width === 'number' ? width : 220),
@@ -32,14 +33,21 @@ export default function FramedPainting({
     <figure className="ornament-frame" style={{ width }}>
       <div className="ornament-frame__art" style={artStyle}>
         {src ? (
-          <img src={src} alt={alt} style={{ objectPosition }} />
+          <img
+            src={src}
+            alt={alt}
+            style={{ objectPosition }}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
+          />
         ) : (
           <span aria-label={alt} className="ornament-frame__placeholder" role="img" style={artStyle} />
         )}
         {ornament && (
           <>
-            <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" />
-            <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" />
+            <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" loading="lazy" decoding="async" />
+            <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" loading="lazy" decoding="async" />
           </>
         )}
       </div>

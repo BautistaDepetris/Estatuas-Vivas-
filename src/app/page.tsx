@@ -36,6 +36,7 @@ export default async function HomePage() {
               src={assetSrc(ACTIVOS.hero)}
               alt="Pintura al óleo de las estatuas de Cura Brochero y San Lorenzo mártir"
               height={280}
+              priority
             />
           </div>
         </div>
