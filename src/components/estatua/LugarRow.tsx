@@ -20,6 +20,7 @@ export default function LugarRow({ lugar, href = '/lugares' }: LugarRowProps) {
           alt={lugar.imagen_url ? lugar.nombre : `Referencia visual de ${lugar.nombre}`}
           height={84}
           width={84}
+          sizes="84px"
           ornament={false}
         />
       </div>

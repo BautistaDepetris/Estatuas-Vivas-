@@ -61,7 +61,7 @@ describe('catálogo', () => {
     const video = readFileSync(path.join(raiz, 'src/components/estatua/HeroLivingVideo.tsx'), 'utf8')
     const fondo = readFileSync(path.join(raiz, 'src/app/globals.css'), 'utf8')
     expect(video).toContain('preload="none"')
-    expect(video).toContain('fetchPriority="high"')
+    expect(video).toContain('priority')
     expect(video).not.toContain('src={src}')
     expect(video).toContain('video.src = src')
     expect(fondo).not.toContain("url('/assets/paper.png')")

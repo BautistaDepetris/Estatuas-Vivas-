@@ -293,8 +293,12 @@ p { margin: 0; }
   object-fit: cover;
 }
 
-.ornament-frame__art > .ornament-frame__sides,
-.ornament-frame__art > .ornament-frame__bars {
+.ornament-frame__foto {
+  object-fit: cover;
+}
+
+.ornament-frame__art .ornament-frame__sides,
+.ornament-frame__art .ornament-frame__bars {
   position: absolute;
   inset: 0;
   width: 100%;

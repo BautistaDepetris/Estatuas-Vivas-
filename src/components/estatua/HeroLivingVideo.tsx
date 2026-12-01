@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Image from 'next/image'
 import { ACTIVOS, assetSrc } from '@/lib/catalog/activos'
 
 interface HeroLivingVideoProps {
@@ -52,13 +53,14 @@ export default function HeroLivingVideo({
   return (
     <div className={`ornament-frame living-video ${playing ? 'is-playing' : ''} ${marcos ? 'is-framed' : ''}`}>
       <div className="ornament-frame__art">
-        <img
+        <Image
           className="living-video__poster"
           src={poster}
           alt={`Estatua de ${nombre}`}
+          fill
+          sizes="(max-width: 800px) 100vw, 420px"
+          priority
           style={{ objectPosition: posterPosition }}
-          fetchPriority="high"
-          decoding="async"
           onLoad={() => setMarcos(true)}
         />
         {!failed && (
@@ -75,8 +77,8 @@ export default function HeroLivingVideo({
         )}
         {marcos && (
           <>
-            <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" decoding="async" />
-            <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" decoding="async" />
+            <Image className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" fill sizes="(max-width: 800px) 100vw, 420px" />
+            <Image className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" fill sizes="(max-width: 800px) 100vw, 420px" />
           </>
         )}
         <button

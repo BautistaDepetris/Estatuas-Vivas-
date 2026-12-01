@@ -2,13 +2,13 @@
 // Para cambiar un retrato, un video o el óleo del inicio, editá solo este archivo.
 
 export const ACTIVOS = {
-  hero: '/images/nuevo Hero.png',
+  hero: '/images/hero.webp',
   papel: '/assets/paper.png',
-  paisajePapel: '/assets/casi final.png',
+  paisajePapel: '/images/lugar-referencia.webp',
   lienzo: '/images/backgrounds/paper-canvas-final.png',
-  marcoLateral: '/assets/frame-lr.png',
-  marcoHorizontal: '/assets/cuadro-superior-inferior-alpha.png',
-  retratoConjunto: '/assets/estatuas sin fondo.png',
+  marcoLateral: '/images/marco-lateral.webp',
+  marcoHorizontal: '/images/marco-horizontal.webp',
+  retratoConjunto: '/images/retrato.webp',
 } as const
 
 export interface MediosEstatua {

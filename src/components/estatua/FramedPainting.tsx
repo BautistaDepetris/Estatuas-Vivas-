@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import Image from 'next/image'
 import { ACTIVOS, assetSrc } from '@/lib/catalog/activos'
 
 interface FramedPaintingProps {
@@ -12,6 +13,7 @@ interface FramedPaintingProps {
   fill?: boolean
   objectPosition?: string
   ornament?: boolean
+  sizes?: string
 }
 
 export default function FramedPainting({
@@ -23,6 +25,7 @@ export default function FramedPainting({
   objectPosition = 'center',
   ornament = true,
   priority = false,
+  sizes = '(max-width: 800px) 92vw, 480px',
 }: FramedPaintingProps) {
   const artStyle: CSSProperties = {
     height: height ?? (typeof width === 'number' ? width : 220),
@@ -33,21 +36,22 @@ export default function FramedPainting({
     <figure className="ornament-frame" style={{ width }}>
       <div className="ornament-frame__art" style={artStyle}>
         {src ? (
-          <img
+          <Image
+            className="ornament-frame__foto"
             src={src}
             alt={alt}
+            fill
+            sizes={sizes}
+            priority={priority}
             style={{ objectPosition }}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={priority ? 'high' : 'auto'}
           />
         ) : (
           <span aria-label={alt} className="ornament-frame__placeholder" role="img" style={artStyle} />
         )}
         {ornament && (
           <>
-            <img className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" loading="lazy" decoding="async" />
-            <img className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" loading="lazy" decoding="async" />
+            <Image className="ornament-frame__sides" src={assetSrc(ACTIVOS.marcoLateral)} alt="" fill sizes={sizes} />
+            <Image className="ornament-frame__bars" src={assetSrc(ACTIVOS.marcoHorizontal)} alt="" fill sizes={sizes} />
           </>
         )}
       </div>
