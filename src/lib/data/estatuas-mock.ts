@@ -98,52 +98,22 @@ export const ESTATUAS_MOCK: Estatua[] = [
     ],
     imagenes: [
       {
-        url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80',
-        titulo: 'Sierras al Atardecer',
-        descripcion: 'Las sierras cordobesas que Brochero recorrió a lomo de mula durante décadas.',
+        url: '/images/retrato.webp',
+        titulo: 'Cura Brochero',
+        descripcion: 'Modelo de la estatua, a la espera de la fotografía del bronce en la plaza.',
+        categoria: 'Estatua',
+      },
+      {
+        url: '/images/hero.webp',
+        titulo: 'Las dos figuras',
+        descripcion: 'Óleo de Cura Brochero y San Lorenzo mártir, juntos en el mismo cuadro.',
+        categoria: 'Pintura',
+      },
+      {
+        url: '/images/lugar-referencia.webp',
+        titulo: 'Paisaje de referencia',
+        descripcion: 'Dibujo del territorio. Todavía no hay una foto de cada lugar del pueblo.',
         categoria: 'Paisaje',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
-        titulo: 'Caminos de Altura',
-        descripcion: 'Senderos de montaña por donde llevaba la fe a los más aislados.',
-        categoria: 'Naturaleza',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80',
-        titulo: 'Cielo de Córdoba',
-        descripcion: 'El cielo abierto de Córdoba, testigo silencioso de sus travesías.',
-        categoria: 'Paisaje',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&q=80',
-        titulo: 'Sendero de las Sierras',
-        descripcion: 'Un camino rural como los que Brochero transitó para llegar a cada familia.',
-        categoria: 'Patrimonio',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',
-        titulo: 'Monte Serrano',
-        descripcion: 'Vegetación serrana junto a los caminos históricos del valle.',
-        categoria: 'Naturaleza',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=800&q=80',
-        titulo: 'Camino de Tierra',
-        descripcion: 'El polvo del camino como memoria de viaje, fe y encuentro.',
-        categoria: 'Historia',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?w=800&q=80',
-        titulo: 'Luz entre Árboles',
-        descripcion: 'La luz baja de la tarde sobre el monte cordobés.',
-        categoria: 'Paisaje',
-      },
-      {
-        url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80',
-        titulo: 'Casa Serrana',
-        descripcion: 'Arquitectura simple de pueblo, cercana al paisaje y a la memoria.',
-        categoria: 'Patrimonio',
       },
     ],
     lugares: [

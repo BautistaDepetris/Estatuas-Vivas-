@@ -10,6 +10,7 @@ import ImageGallery from '@/components/estatua/ImageGallery';
 import NextStatuaButton from '@/components/estatua/NextStatuaButton';
 import QuoteCard from '@/components/estatua/QuoteCard';
 import LugarRow from '@/components/estatua/LugarRow';
+import { assetSrc, mediosDeEstatua } from '@/lib/catalog/activos';
 import { getEstatua, getSiguienteEstatuaPublica } from '@/lib/supabase/queries';
 import VisitaTracker from './VisitaTracker';
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: estatua.nombre,
       description: estatua.frase,
-      images: estatua.imagenes?.[0]?.url ? [estatua.imagenes[0].url] : [],
+      images: [assetSrc(mediosDeEstatua(slug).src)],
     },
   };
 }
