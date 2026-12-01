@@ -55,7 +55,7 @@ export default async function AdminDashboard() {
           <table className="admin-table">
             <thead>
               <tr>
-                {['/', 'Estatua', 'Subtítulo', 'Capítulos', 'Visitas QR', 'Estado', 'Acciones'].map((heading) => (
+                {['/', 'Estatua', 'Subtítulo', 'Capítulos', esMuestra ? 'Visitas de muestra' : 'Visitas QR', 'Estado', 'Acciones'].map((heading) => (
                   <th key={heading}>{heading}</th>
                 ))}
               </tr>
