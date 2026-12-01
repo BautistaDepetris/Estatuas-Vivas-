@@ -114,14 +114,14 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
         return (
           <div
             key={i}
-            className={`track${isActive ? ' active' : ''}`}
+            className={`track${isActive ? ' active' : ''}${t.url ? ' has-file' : ''}`}
             onClick={() => toggle(i)}
             role="button"
             tabIndex={0}
           >
             <div className="btn">
               <span className="glyph">
-                <Glyph playing={isActive} />
+                <Glyph playing={isActive && Boolean(t.url)} />
               </span>
             </div>
             <div className="info">

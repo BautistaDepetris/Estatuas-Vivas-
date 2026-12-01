@@ -30,12 +30,18 @@ export default function HeroLivingVideo({
       pedido.current = true
       video.preload = 'none'
       video.src = src
-      video.play().then(() => setPlaying(true)).catch(() => setFailed(true))
+      video.play().then(() => setPlaying(true)).catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'NotAllowedError') return
+        setFailed(true)
+      })
       return
     }
 
     if (video.paused) {
-      video.play().then(() => setPlaying(true)).catch(() => setFailed(true))
+      video.play().then(() => setPlaying(true)).catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'NotAllowedError') return
+        setFailed(true)
+      })
       return
     }
 

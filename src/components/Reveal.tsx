@@ -24,10 +24,14 @@ export default function Reveal({ children, className = '' }: RevealProps) {
         mostrar()
         observer.disconnect()
       },
-      { threshold: 0.16 },
+      { threshold: 0.01 },
     )
     observer.observe(nodo)
-    return () => observer.disconnect()
+    const respaldo = window.setTimeout(mostrar, 1600)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(respaldo)
+    }
   }, [])
 
   return (

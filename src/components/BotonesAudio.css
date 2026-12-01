@@ -48,8 +48,8 @@
 
 /* Ecualizador animado (solo en pista activa) */
 .eq{display:none;align-items:flex-end;gap:3px;height:16px;}
-.track.active .eq{display:flex;}
-.track.active .info .sub{display:none;}
+.track.active.has-file .eq{display:flex;}
+.track.active.has-file .info .sub{display:none;}
 .eq i{width:3px;background:#8B2020;display:block;animation:bounce 900ms ease-in-out infinite;}
 .eq i:nth-child(1){animation-delay:0ms;}
 .eq i:nth-child(2){animation-delay:150ms;}
