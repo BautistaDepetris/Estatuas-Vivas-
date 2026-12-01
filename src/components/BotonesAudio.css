@@ -28,9 +28,12 @@
 .tracks{display:flex;flex-direction:column;border-top:0.5px solid #C4A882;}
 .track{
   display:flex;align-items:center;gap:14px;padding:15px 0;cursor:pointer;
-  background:transparent;border-bottom:0.5px solid #C4A882;
+  width:100%;font:inherit;text-align:left;color:inherit;
+  background:transparent;border:0;border-bottom:0.5px solid #C4A882;border-radius:0;
   transition:background .2s ease;position:relative;overflow:hidden;
 }
+.track[aria-disabled='true']{cursor:default;}
+.track:focus-visible{outline:1px solid #8B2020;outline-offset:2px;}
 .track:last-child{border-bottom:0.5px solid #C4A882;}
 .track:hover{background:rgba(250,244,226,.6);}
 .track.active{background:rgba(237,224,196,.55);}

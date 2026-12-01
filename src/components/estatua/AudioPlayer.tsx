@@ -62,7 +62,7 @@ export default function AudioPlayer({ audioUrl, nombreEstatua }: AudioPlayerProp
   }
 
   return (
-    <div className="audio-dock">
+    <div className={audioUrl ? 'audio-dock' : 'audio-dock audio-dock--quiet'}>
       <div>
         <span className="audio-dock__kicker">{audioUrl ? 'Relato' : 'Archivo sonoro'}</span>
         <strong>{audioUrl ? nombreEstatua : 'Audio próximamente'}</strong>

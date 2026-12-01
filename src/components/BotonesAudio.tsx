@@ -103,6 +103,7 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
   }, [active, tracks]);
 
   const toggle = (i: number) => {
+    if (!tracks[i]?.url) return;
     setProgress(0);
     setActive((cur) => (cur === i ? null : i));
   };
@@ -112,12 +113,12 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
       {tracks.map((t, i) => {
         const isActive = active === i;
         return (
-          <div
+          <button
             key={i}
+            type="button"
             className={`track${isActive ? ' active' : ''}${t.url ? ' has-file' : ''}`}
             onClick={() => toggle(i)}
-            role="button"
-            tabIndex={0}
+            aria-disabled={!t.url}
           >
             <div className="btn">
               <span className="glyph">
@@ -137,7 +138,7 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
             </div>
             <div className="dur">{t.duracion}</div>
             <span className="prog" style={{ width: isActive ? `${progress}%` : 0 }} />
-          </div>
+          </button>
         );
       })}
       <audio
