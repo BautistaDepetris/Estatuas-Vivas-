@@ -4,6 +4,7 @@ import 'server-only'
 // Si las variables de entorno no están configuradas, se usan datos mock sin romper la app.
 
 import { ESTATUAS_MOCK } from '@/lib/data/estatuas-mock'
+import { esNoEncontrado, normalizarEstatua, ordenarPorOrden, OrigenDatos, resolverFila, resolverLista } from '@/lib/data/resolver-catalogo'
 import { Estatua, EstatuaImagen, Lugar } from '@/types'
 import { createClient } from './server'
 import { getSupabaseConfig } from './url'
@@ -24,143 +25,85 @@ export interface AdminDashboardData {
   estatuas: Estatua[]
   totalImagenes: number
   totalVisitas: number
+  origen: OrigenDatos
 }
 
 function supabaseConfigurado(): boolean {
   return !!getSupabaseConfig()
 }
 
-export async function getEstatua(slug: string): Promise<Estatua | null> {
-  const mock = ESTATUAS_MOCK.find((e) => e.slug === slug) ?? null
+const SELECT_ESTATUA = `
+  id,
+  slug,
+  nombre,
+  subtitulo,
+  frase,
+  audio_url,
+  activa,
+  orden,
+  visitas,
+  created_at,
+  updated_at,
+  capitulos(id, estatua_id, titulo, texto, orden),
+  imagenes:estatua_imagenes(id, estatua_id, url, titulo, descripcion, categoria, orden),
+  lugares(id, estatua_id, nombre, descripcion, categoria, orden, imagen_url)
+`
 
-  if (!supabaseConfigurado()) {
-    return mock
+export async function getEstatua(slug: string): Promise<Estatua | null> {
+  const muestra = ESTATUAS_MOCK.find((e) => e.slug === slug) ?? null
+  const configurado = supabaseConfigurado()
+
+  if (!configurado) {
+    return resolverFila({ configurado, error: false, noEncontrado: false, fila: null, muestra }).fila
   }
 
   try {
     const supabase = await createClient()
-    if (!supabase) return mock
+    if (!supabase) {
+      return resolverFila({ configurado: false, error: true, noEncontrado: false, fila: null, muestra }).fila
+    }
 
     const { data: estatua, error } = await supabase
       .from('estatuas')
-      .select(`
-        id,
-        slug,
-        nombre,
-        subtitulo,
-        frase,
-        audio_url,
-        activa,
-        orden,
-        visitas,
-        created_at,
-        updated_at,
-        capitulos(id, estatua_id, titulo, texto, orden),
-        imagenes:estatua_imagenes(id, estatua_id, url, titulo, descripcion, categoria, orden),
-        lugares(id, estatua_id, nombre, descripcion, categoria, orden, imagen_url)
-      `)
+      .select(SELECT_ESTATUA)
       .eq('slug', slug)
       .eq('activa', true)
       .single()
 
-    if (error || !estatua) return mock
-    return completarEstatuaConFallback(estatua as Estatua, mock)
+    const resuelto = resolverFila({
+      configurado: true,
+      error: !!error && !esNoEncontrado(error),
+      noEncontrado: esNoEncontrado(error) || !estatua,
+      fila: estatua ? normalizarEstatua(estatua as Estatua) : null,
+      muestra,
+    })
+    return resuelto.fila
   } catch (err) {
     console.error('[getEstatua] Error al consultar Supabase:', err)
-    return mock
+    return resolverFila({ configurado: true, error: true, noEncontrado: false, fila: null, muestra }).fila
   }
 }
 
 export async function getTodasEstatuas(): Promise<Estatua[]> {
-  if (!supabaseConfigurado()) {
-    return ESTATUAS_MOCK
-  }
-
-  try {
-    const supabase = await createClient()
-    if (!supabase) return ESTATUAS_MOCK
-
-    const { data, error } = await supabase
-      .from('estatuas')
-      .select(`
-        id,
-        slug,
-        nombre,
-        subtitulo,
-        frase,
-        audio_url,
-        activa,
-        orden,
-        visitas,
-        created_at,
-        updated_at,
-        capitulos(id, estatua_id, titulo, texto, orden),
-        imagenes:estatua_imagenes(id, estatua_id, url, titulo, descripcion, categoria, orden),
-        lugares(id, estatua_id, nombre, descripcion, categoria, orden, imagen_url)
-      `)
-      .eq('activa', true)
-      .order('orden', { ascending: true })
-
-    if (error || !data?.length) return ESTATUAS_MOCK
-    return (data as Estatua[]).map((estatua) => {
-      const mock = ESTATUAS_MOCK.find((item) => item.slug === estatua.slug) ?? null
-      return completarEstatuaConFallback(estatua, mock)
-    })
-  } catch (err) {
-    console.error('[getTodasEstatuas] Error al consultar Supabase:', err)
-    return ESTATUAS_MOCK
-  }
+  const leidas = await leerEstatuas(true)
+  return resolverLista({
+    configurado: leidas.configurado,
+    error: leidas.error,
+    filas: leidas.filas,
+    muestra: ESTATUAS_MOCK,
+  }).filas
 }
 
 export async function getAdminDashboardData(): Promise<AdminDashboardData> {
-  const emptyData = {
-    estatuas: [],
-    totalImagenes: 0,
-    totalVisitas: 0,
-  }
+  const leidas = await leerEstatuas(false)
+  const resuelto = resolverLista({
+    configurado: leidas.configurado,
+    error: leidas.error,
+    filas: leidas.filas,
+    muestra: ESTATUAS_MOCK,
+  })
 
-  if (!supabaseConfigurado()) {
-    return resumenAdmin(ESTATUAS_MOCK)
-  }
-
-  try {
-    const supabase = await createClient()
-    if (!supabase) return emptyData
-
-    const { data, error } = await supabase
-      .from('estatuas')
-      .select(`
-        id,
-        slug,
-        nombre,
-        subtitulo,
-        frase,
-        audio_url,
-        activa,
-        orden,
-        visitas,
-        created_at,
-        updated_at,
-        capitulos(id, estatua_id, titulo, texto, orden),
-        imagenes:estatua_imagenes(id, estatua_id, url, titulo, descripcion, categoria, orden),
-        lugares(id, estatua_id, nombre, descripcion, categoria, orden, imagen_url)
-      `)
-      .order('orden', { ascending: true })
-
-    if (error || !data) return emptyData
-
-    const estatuas = (data as Estatua[]).map((estatua) => ({
-      ...estatua,
-      capitulos: ordenarPorOrden(estatua.capitulos),
-      imagenes: ordenarPorOrden(estatua.imagenes),
-      lugares: ordenarPorOrden(estatua.lugares),
-    }))
-
-    return resumenAdmin(estatuas)
-  } catch (err) {
-    console.error('[getAdminDashboardData] Error al consultar Supabase:', err)
-    return emptyData
-  }
+  return resumenAdmin(resuelto.filas, resuelto.origen)
 }
 
 export async function getSiguienteEstatuaPublica(slugActual: string): Promise<Estatua | null> {
@@ -173,20 +116,21 @@ export async function getSiguienteEstatuaPublica(slugActual: string): Promise<Es
 }
 
 export async function getGaleriaPublica(): Promise<GaleriaItem[]> {
-  if (!supabaseConfigurado()) return getGaleriaMock()
+  const muestra = getGaleriaMock()
+  if (!supabaseConfigurado()) {
+    return resolverLista({ configurado: false, error: false, filas: null, muestra }).filas
+  }
 
   try {
     const supabase = await createClient()
-    if (!supabase) return getGaleriaMock()
+    if (!supabase) return resolverLista({ configurado: false, error: true, filas: null, muestra }).filas
 
     const { data, error } = await supabase
       .from('galeria')
       .select('id, url, titulo, descripcion, categoria, orden, created_at')
       .order('orden', { ascending: true })
 
-    if (error || !data?.length) return getGaleriaMock()
-
-    return data.map((item) => ({
+    const filas = data?.map((item) => ({
       id: String(item.id),
       url: item.url,
       titulo: item.titulo,
@@ -195,27 +139,30 @@ export async function getGaleriaPublica(): Promise<GaleriaItem[]> {
       orden: item.orden,
       created_at: item.created_at,
     }))
+
+    return resolverLista<GaleriaItem>({ configurado: true, error: !!error, filas: filas ?? null, muestra }).filas
   } catch (err) {
     console.error('[getGaleriaPublica] Error al consultar Supabase:', err)
-    return getGaleriaMock()
+    return resolverLista({ configurado: true, error: true, filas: null, muestra }).filas
   }
 }
 
 export async function getLugaresPueblo(): Promise<LugarPueblo[]> {
-  if (!supabaseConfigurado()) return getLugaresPuebloMock()
+  const muestra = getLugaresPuebloMock()
+  if (!supabaseConfigurado()) {
+    return resolverLista({ configurado: false, error: false, filas: null, muestra }).filas
+  }
 
   try {
     const supabase = await createClient()
-    if (!supabase) return getLugaresPuebloMock()
+    if (!supabase) return resolverLista({ configurado: false, error: true, filas: null, muestra }).filas
 
     const { data, error } = await supabase
       .from('lugares_pueblo')
       .select('id, nombre, descripcion, categoria, imagen_url, orden')
       .order('orden', { ascending: true })
 
-    if (error || !data?.length) return getLugaresPuebloMock()
-
-    return data.map((item) => ({
+    const filas = data?.map((item) => ({
       id: String(item.id),
       nombre: item.nombre,
       descripcion: item.descripcion,
@@ -223,37 +170,53 @@ export async function getLugaresPueblo(): Promise<LugarPueblo[]> {
       imagen_url: item.imagen_url ?? null,
       orden: item.orden,
     }))
+
+    return resolverLista<LugarPueblo>({ configurado: true, error: !!error, filas: filas ?? null, muestra }).filas
   } catch (err) {
     console.error('[getLugaresPueblo] Error al consultar Supabase:', err)
-    return getLugaresPuebloMock()
+    return resolverLista({ configurado: true, error: true, filas: null, muestra }).filas
   }
 }
 
-function resumenAdmin(estatuas: Estatua[]): AdminDashboardData {
+async function leerEstatuas(soloActivas: boolean): Promise<{
+  configurado: boolean
+  error: boolean
+  filas: Estatua[] | null
+}> {
+  const configurado = supabaseConfigurado()
+  if (!configurado) return { configurado, error: false, filas: null }
+
+  try {
+    const supabase = await createClient()
+    if (!supabase) return { configurado: false, error: true, filas: null }
+
+    const base = supabase.from('estatuas').select(SELECT_ESTATUA).order('orden', { ascending: true })
+    const respuesta = soloActivas ? await base.eq('activa', true) : await base
+    const data = (respuesta.data ?? null) as Estatua[] | null
+    const error = respuesta.error
+    if (error && !data?.length) {
+      console.error('[leerEstatuas] Error al consultar Supabase:', error.message)
+      return { configurado: true, error: true, filas: null }
+    }
+
+    return {
+      configurado: true,
+      error: false,
+      filas: (data ?? []).map((estatua) => normalizarEstatua(estatua)),
+    }
+  } catch (err) {
+    console.error('[leerEstatuas] Error al consultar Supabase:', err)
+    return { configurado: true, error: true, filas: null }
+  }
+}
+
+function resumenAdmin(estatuas: Estatua[], origen: OrigenDatos): AdminDashboardData {
   return {
     estatuas,
-    totalImagenes: estatuas.reduce((acc, estatua) => acc + estatua.imagenes.length, 0),
-    totalVisitas: estatuas.reduce((acc, estatua) => acc + estatua.visitas, 0),
+    origen,
+    totalImagenes: estatuas.reduce((acc, estatua) => acc + (estatua.imagenes?.length ?? 0), 0),
+    totalVisitas: estatuas.reduce((acc, estatua) => acc + (estatua.visitas ?? 0), 0),
   }
-}
-
-function completarEstatuaConFallback(estatua: Estatua, mock: Estatua | null): Estatua {
-  return {
-    ...estatua,
-    capitulos: ordenarPorOrden(estatua.capitulos).length ? ordenarPorOrden(estatua.capitulos) : mock?.capitulos ?? [],
-    imagenes: ordenarPorOrden(estatua.imagenes).length ? ordenarPorOrden(estatua.imagenes) : mock?.imagenes ?? [],
-    lugares: ordenarPorOrden(estatua.lugares).length ? ordenarPorOrden(estatua.lugares) : mock?.lugares ?? [],
-    audios: estatua.audios?.length ? estatua.audios : mock?.audios ?? [],
-    audio_url: estatua.audio_url ?? mock?.audio_url ?? null,
-  }
-}
-
-function ordenarPorOrden<T>(items: T[] | null | undefined): T[] {
-  return [...(items ?? [])].sort((a, b) => {
-    const ordenA = typeof (a as { orden?: unknown }).orden === 'number' ? (a as { orden: number }).orden : 0
-    const ordenB = typeof (b as { orden?: unknown }).orden === 'number' ? (b as { orden: number }).orden : 0
-    return ordenA - ordenB
-  })
 }
 
 function getGaleriaMock(): GaleriaItem[] {

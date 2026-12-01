@@ -4,18 +4,30 @@ import { getAdminDashboardData } from '@/lib/supabase/queries';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
-  const { estatuas, totalImagenes, totalVisitas } = await getAdminDashboardData();
+  const { estatuas, totalImagenes, totalVisitas, origen } = await getAdminDashboardData();
+  const esMuestra = origen === 'muestra';
   const metricas = [
-    { numero: totalVisitas.toLocaleString('es-AR'), label: 'Visitas QR', delta: 'Lecturas acumuladas' },
-    { numero: String(totalImagenes).padStart(2, '0'), label: 'Fotos', delta: 'Piezas del archivo' },
-    { numero: String(estatuas.length).padStart(2, '0'), label: 'Estatuas', delta: 'Fichas del catálogo' },
+    {
+      numero: totalVisitas.toLocaleString('es-AR'),
+      label: esMuestra ? 'Visitas de muestra' : 'Visitas QR',
+      delta: esMuestra ? 'No son lecturas reales' : 'Lecturas acumuladas',
+    },
+    { numero: String(totalImagenes).padStart(2, '0'), label: 'Fotos', delta: esMuestra ? 'Archivo de muestra' : 'Piezas del archivo' },
+    {
+      numero: String(estatuas.length).padStart(2, '0'),
+      label: 'Estatuas',
+      delta: esMuestra ? 'Fichas de muestra' : 'Fichas del catálogo',
+    },
   ];
 
   return (
     <div>
       <header>
-        <p className="admin-lead">Panel principal</p>
+        <p className="admin-lead">{esMuestra ? 'Panel principal · muestra' : 'Panel principal'}</p>
         <h1>Buen día, Marina.</h1>
+        {esMuestra && (
+          <p className="admin-note">Estos datos son una muestra. No son el catálogo ni las visitas QR de la Comuna.</p>
+        )}
         <div className="admin-actions">
           <Link href="/admin/pagina-principal">Editar inicio</Link>
           <Link className="btn-outline" href="/admin/estatuas">Ver estatuas</Link>
@@ -36,7 +48,7 @@ export default async function AdminDashboard() {
         <div className="museum-header">
           <span className="museum-kicker">/01</span>
           <span className="museum-header-line" />
-          <span className="museum-label">Catálogo</span>
+          <span className="museum-label">{esMuestra ? 'Catálogo de muestra' : 'Catálogo'}</span>
         </div>
         <h2>Fichas del pueblo</h2>
         <div className="admin-table-wrap">
