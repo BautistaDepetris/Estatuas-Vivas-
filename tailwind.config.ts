@@ -19,7 +19,7 @@ const config: Config = {
         border: '#C4A882',
       },
       fontFamily: {
-        serif: ["var(--font-playfair)", 'Playfair Display', 'Georgia', 'serif'],
+        serif: ["var(--font-cormorant)", 'Cormorant Garamond', 'Georgia', 'serif'],
         sans: ["var(--font-inter)", 'Inter', 'system-ui', 'sans-serif'],
       },
     },

@@ -1,64 +1,13 @@
-import type { CSSProperties } from 'react';
-import EstatuaHomeCard from '@/components/EstatuaHomeCard';
+import Reveal from '@/components/Reveal';
+import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import EstatuaCard from '@/components/estatua/EstatuaCard';
+import FramedPainting from '@/components/estatua/FramedPainting';
+import LugarRow from '@/components/estatua/LugarRow';
+import { ArchiveItem } from '@/components/editorial/ArchiveGrid';
+import { ACTIVOS, assetSrc } from '@/lib/catalog/activos';
 import { getGaleriaPublica, getLugaresPueblo, getTodasEstatuas } from '@/lib/supabase/queries';
 
 export const dynamic = 'force-dynamic';
-
-const fontDisplay = "'Playfair Display', Georgia, serif";
-const fontBody = "'Inter', system-ui, -apple-system, sans-serif";
-
-const pageStyle: CSSProperties = {
-  color: '#3A0F0E',
-  fontFamily: fontBody,
-};
-
-const navTextStyle: CSSProperties = {
-  color: '#3A0F0E',
-  fontFamily: fontBody,
-  fontSize: '10px',
-  fontWeight: 500,
-  letterSpacing: '0.22em',
-  textTransform: 'uppercase',
-};
-
-const labelStyle: CSSProperties = {
-  color: '#3A0F0E',
-  fontFamily: fontBody,
-  fontSize: '9px',
-  fontWeight: 500,
-  letterSpacing: '0.28em',
-  lineHeight: 1.4,
-  textTransform: 'uppercase',
-};
-
-const heroTitleStyle: CSSProperties = {
-  color: '#3A0F0E',
-  fontFamily: fontDisplay,
-  fontSize: 'clamp(54px, 12vw, 96px)',
-  fontStyle: 'italic',
-  fontWeight: 400,
-  letterSpacing: '-0.02em',
-  lineHeight: 0.92,
-};
-
-const sectionTitleStyle: CSSProperties = {
-  color: '#3A0F0E',
-  fontFamily: fontDisplay,
-  fontSize: 'clamp(34px, 7vw, 56px)',
-  fontStyle: 'italic',
-  fontWeight: 400,
-  letterSpacing: '-0.02em',
-  lineHeight: 0.95,
-};
-
-const quoteTextStyle: CSSProperties = {
-  color: '#3A0F0E',
-  fontFamily: fontDisplay,
-  fontSize: '20px',
-  fontStyle: 'italic',
-  fontWeight: 400,
-  lineHeight: 1.35,
-};
 
 export default async function HomePage() {
   const [estatuas, imagenesGaleria, lugaresPueblo] = await Promise.all([
@@ -68,101 +17,116 @@ export default async function HomePage() {
   ]);
 
   return (
-    <main className="landing-background" style={pageStyle}>
-      <div>
-        <section className="home-hero">
-          <div className="home-hero__inner">
-            <div className="home-hero__copy">
-              <div className="home-hero__place">
-                <span>San Lorenzo</span>
-                <span>Cordoba · Argentina</span>
-              </div>
-              <h1 style={heroTitleStyle} className="home-hero__title">
-                Las
-                <br />
-                Estatuas
-                <br />
-                Cobran Vida.
-              </h1>
-              <p style={quoteTextStyle} className="home-hero__lead">
-                Acercate a una estatua del pueblo, escanea su QR, y dejala que te cuente.
-              </p>
+    <main className="landing-background page-shell">
+      <SiteHeader />
+      <section className="home-hero">
+        <div className="home-hero__inner">
+          <div>
+            <div className="home-hero__place">
+              <span>San Lorenzo</span>
+              <span>Córdoba · Argentina</span>
+            </div>
+            <h1 className="home-hero__title">Las estatuas cobran vida.</h1>
+            <p className="home-hero__lead">
+              Un museo vivo. Acercate a una estatua, escaneá su QR y dejá que el santo te cuente su historia y la del pueblo.
+            </p>
+          </div>
+          <div className="home-hero__painting">
+            <FramedPainting
+              src={assetSrc(ACTIVOS.hero)}
+              alt="Pintura al óleo de las estatuas de Cura Brochero y San Lorenzo mártir"
+              height={280}
+              sizes="(max-width: 900px) 100vw, 640px"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      <Reveal>
+        <section className="museum-section" id="museo">
+          <div className="museum-inner">
+            <div className="museum-header">
+              <span className="museum-kicker">/00</span>
+              <span className="museum-header-line" />
+              <span className="museum-label">Museo vivo</span>
+            </div>
+            <h2 className="museum-title">El bronce abre la voz.</h2>
+            <p className="intro-copy">
+              No hay salas ni vitrinas. El recorrido está en la plaza de San Lorenzo. Cada código abre capítulos, un relato y los lugares que el pueblo ya conoce de memoria.
+            </p>
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="museum-section" id="estatuas">
+          <div className="museum-inner">
+            <div className="museum-header">
+              <span className="museum-kicker">/01</span>
+              <span className="museum-header-line" />
+              <span className="museum-label">Las estatuas</span>
+            </div>
+            <h2 className="museum-title">Dos santos, una misma plaza.</h2>
+            <div className="statue-list">
+              {estatuas.map((estatua) => (
+                <EstatuaCard estatua={estatua} key={estatua.id} />
+              ))}
             </div>
           </div>
         </section>
+      </Reveal>
 
-        <section id="estatuas">
-          <div>
-            <p style={labelStyle}>01 - Estatuas</p>
-            <h2 style={sectionTitleStyle}>Historias que esperan ser escuchadas.</h2>
-          </div>
-          <div>
-            {estatuas.map((estatua) => (
-              <EstatuaHomeCard
-                slug={estatua.slug}
-                nombre={estatua.nombre}
-                subtitulo={estatua.subtitulo}
-                descripcion={estatua.capitulos?.[0]?.texto?.slice(0, 120) || estatua.frase || ''}
-                imagenUrl={estatua.imagenes?.[0]?.url}
-                imagenAlt={estatua.nombre}
-                ctaLabel="Descubrir"
-                href={`/estatuas/${estatua.slug}`}
-                key={estatua.id}
-              />
-            ))}
+      <Reveal>
+        <section className="museum-section museum-section--deep" id="archivo">
+          <div className="museum-inner">
+            <div className="museum-header">
+              <span className="museum-kicker">/02</span>
+              <span className="museum-header-line" />
+              <span className="museum-label">Galería histórica</span>
+            </div>
+            <h2 className="museum-title">Archivo visual del pueblo.</h2>
+            <div className="archive-grid">
+              {imagenesGaleria.slice(0, 4).map((imagen) => (
+                <ArchiveItem
+                  key={imagen.id}
+                  titulo={imagen.titulo}
+                  categoria={imagen.categoria}
+                  descripcion={imagen.descripcion}
+                  url={imagen.url}
+                />
+              ))}
+            </div>
+            <p className="intro-copy">
+              <a href="/galeria">Ver el archivo completo</a>
+            </p>
           </div>
         </section>
+      </Reveal>
 
-        <section>
-          <div>
-            <p style={labelStyle}>02 - Galeria Historica</p>
-            <h2 style={sectionTitleStyle}>Archivo visual del pueblo.</h2>
-          </div>
-          <div>
-            {imagenesGaleria.slice(0, 5).map((imagen) => (
-              <EstatuaHomeCard
-                slug={imagen.id}
-                nombre={imagen.titulo}
-                subtitulo={imagen.categoria}
-                descripcion={imagen.descripcion}
-                imagenUrl={imagen.url}
-                imagenAlt={imagen.titulo}
-                ctaLabel="Ver galeria"
-                href="/galeria"
-                key={imagen.id}
-              />
-            ))}
-            <a href="/galeria" style={navTextStyle}>
-              Ver galeria completa <span>-&gt;</span>
-            </a>
+      <Reveal>
+        <section className="museum-section" id="lugares">
+          <div className="museum-inner">
+            <div className="museum-header">
+              <span className="museum-kicker">/03</span>
+              <span className="museum-header-line" />
+              <span className="museum-label">El pueblo</span>
+            </div>
+            <h2 className="museum-title">Lugares para caminar.</h2>
+            <div className="compact-list">
+              {lugaresPueblo.slice(0, 4).map((lugar, index) => (
+                <LugarRow
+                  key={lugar.id}
+                  lugar={lugar}
+                  index={index}
+                  href="/lugares"
+                />
+              ))}
+            </div>
           </div>
         </section>
-
-        <section id="contacto">
-          <div>
-            <p style={labelStyle}>03 - Lugares</p>
-            <h2 style={sectionTitleStyle}>El pueblo recomienda.</h2>
-          </div>
-          <div>
-            {lugaresPueblo.slice(0, 4).map((lugar) => (
-              <EstatuaHomeCard
-                slug={lugar.id}
-                nombre={lugar.nombre}
-                subtitulo={lugar.categoria}
-                descripcion={lugar.descripcion}
-                imagenUrl={lugar.imagen_url ?? undefined}
-                imagenAlt={lugar.nombre}
-                ctaLabel="Ver todos los lugares"
-                href="/lugares"
-                key={lugar.id}
-              />
-            ))}
-          </div>
-          <a href="/lugares" style={navTextStyle}>
-            Ver todos los lugares <span>-&gt;</span>
-          </a>
-        </section>
-      </div>
+      </Reveal>
+      <SiteFooter />
     </main>
   );
 }

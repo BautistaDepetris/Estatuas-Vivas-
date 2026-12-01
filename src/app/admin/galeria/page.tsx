@@ -35,14 +35,14 @@ export default function AdminGaleriaPage() {
         setForm({ url: '', titulo: '', descripcion: '', categoria: '' });
         setMostrarFormulario(false);
     };
-    return (<section>
+    return (<section className="admin-page">
       <div>
         <div>
           <p>
             <span />
             Archivo visual
           </p>
-          <h1>Galeria.</h1>
+          <h1>Galería.</h1>
         </div>
         <button onClick={() => setMostrarFormulario((value) => !value)}>
           {mostrarFormulario ? 'Cancelar' : '+ Agregar foto'}

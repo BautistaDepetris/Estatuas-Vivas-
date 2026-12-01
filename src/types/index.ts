@@ -1,8 +1,15 @@
-// Tipos principales del proyecto Estatuas Vivas — Villa San Lorenzo
+// Tipos principales del proyecto Estatuas Vivas — San Lorenzo
 
 export interface Capitulo {
   titulo: string
   texto: string
+}
+
+export interface PistaAudio {
+  titulo: string
+  subtitulo: string
+  duracion: string
+  url: string | null
 }
 
 export interface EstatuaImagen {
@@ -28,6 +35,7 @@ export interface Estatua {
   frase: string
   imagenes: EstatuaImagen[]
   audio_url: string | null
+  audios?: PistaAudio[]
   lugares: Lugar[]
   activa: boolean
   orden: number
