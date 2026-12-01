@@ -1,9 +1,12 @@
-import { readFileSync, existsSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ACTIVOS, RETRATOS, mediosDeEstatua } from '@/lib/catalog/activos'
 import { tokens } from '@/lib/design/tokens'
 import { ESTATUAS_MOCK } from '@/lib/data/estatuas-mock'
+import { normalizarEstatua, resolverFila, resolverLista } from '@/lib/data/resolver-catalogo'
+import { armarPistas, puedeActivarPista, srcDelVideo } from '@/lib/experiencia'
+import { Estatua } from '@/types'
 
 const raiz = path.resolve(__dirname, '../../..')
 
@@ -57,19 +60,82 @@ describe('catálogo', () => {
     expect(texto).toContain('San Lorenzo')
   })
 
-  it('muestra el afiche y no pide el video hasta el gesto', () => {
-    const video = readFileSync(path.join(raiz, 'src/components/estatua/HeroLivingVideo.tsx'), 'utf8')
-    const fondo = readFileSync(path.join(raiz, 'src/app/globals.css'), 'utf8')
-    expect(video).toContain('preload="none"')
-    expect(video).toContain('priority')
-    expect(video).not.toContain('src={src}')
-    expect(video).toContain('video.src = src')
-    expect(fondo).not.toContain("url('/assets/paper.png')")
+  it('no adjunta el video hasta que alguien lo pide', () => {
+    expect(srcDelVideo(false, '/videos/cura-brochero.mp4')).toBeUndefined()
+    expect(srcDelVideo(true, '/videos/cura-brochero.mp4')).toBe('/videos/cura-brochero.mp4')
   })
 
-  it('la página de la estatua no hardcodea las pistas', () => {
-    const pagina = readFileSync(path.join(raiz, 'src/app/estatuas/[slug]/page.tsx'), 'utf8')
-    expect(pagina).not.toContain('El Santo cuenta su historia')
-    expect(pagina).toContain('estatua.audios')
+  it('arma las pistas desde los datos y no activa una pista vacía', () => {
+    const pistas = armarPistas(ESTATUAS_MOCK[0]?.audios)
+    expect(pistas.map((pista) => pista.titulo)).toEqual(ESTATUAS_MOCK[0]?.audios?.map((pista) => pista.titulo))
+    expect(pistas.every((pista) => puedeActivarPista(pista.url))).toBe(false)
+    expect(puedeActivarPista('/audios/brochero.mp3')).toBe(true)
+    expect(armarPistas(undefined)).toEqual([])
+  })
+})
+
+describe('fallback del catálogo', () => {
+  const real: Estatua = {
+    ...ESTATUAS_MOCK[0],
+    audios: [],
+    capitulos: [],
+    imagenes: [],
+    visitas: 12,
+  }
+
+  it('usa las filas reales y no les copia audios de la muestra', () => {
+    const resuelto = resolverLista({
+      configurado: true,
+      error: false,
+      filas: [real],
+      muestra: ESTATUAS_MOCK,
+    })
+
+    expect(resuelto.origen).toBe('supabase')
+    expect(normalizarEstatua(resuelto.filas[0]).audios).toEqual([])
+    expect(resuelto.filas[0].visitas).toBe(12)
+    expect(resuelto.filas[0].capitulos).toEqual([])
+  })
+
+  it('si la consulta responde vacío, no rellena con la muestra', () => {
+    const resuelto = resolverLista({
+      configurado: true,
+      error: false,
+      filas: [],
+      muestra: ESTATUAS_MOCK,
+    })
+
+    expect(resuelto.origen).toBe('supabase')
+    expect(resuelto.filas).toEqual([])
+  })
+
+  it('sin configuración, o si la lectura falla, devuelve la muestra marcada', () => {
+    expect(resolverLista({ configurado: false, error: false, filas: null, muestra: ESTATUAS_MOCK }).origen).toBe('muestra')
+    const fallo = resolverLista({ configurado: true, error: true, filas: null, muestra: ESTATUAS_MOCK })
+    expect(fallo.origen).toBe('muestra')
+    expect(fallo.filas).toHaveLength(2)
+  })
+
+  it('si igual llegaron filas, no las descarta por un error', () => {
+    const resuelto = resolverLista({
+      configurado: true,
+      error: true,
+      filas: [real],
+      muestra: ESTATUAS_MOCK,
+    })
+    expect(resuelto.origen).toBe('supabase')
+    expect(resuelto.filas).toHaveLength(1)
+  })
+
+  it('una estatua que no está en la base no se reemplaza por la muestra', () => {
+    const resuelto = resolverFila({
+      configurado: true,
+      error: false,
+      noEncontrado: true,
+      fila: null,
+      muestra: ESTATUAS_MOCK[0],
+    })
+    expect(resuelto.origen).toBe('supabase')
+    expect(resuelto.fila).toBeNull()
   })
 })

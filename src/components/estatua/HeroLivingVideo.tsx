@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { ACTIVOS, assetSrc } from '@/lib/catalog/activos'
+import { srcDelVideo } from '@/lib/experiencia'
 
 interface HeroLivingVideoProps {
   src: string
@@ -30,7 +31,8 @@ export default function HeroLivingVideo({
     if (!pedido.current) {
       pedido.current = true
       video.preload = 'none'
-      video.src = src
+      const adjunto = srcDelVideo(true, src)
+      if (adjunto) video.src = adjunto
       video.play().then(() => setPlaying(true)).catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'NotAllowedError') return
         setFailed(true)

@@ -11,6 +11,7 @@ import NextStatuaButton from '@/components/estatua/NextStatuaButton';
 import QuoteCard from '@/components/estatua/QuoteCard';
 import LugarRow from '@/components/estatua/LugarRow';
 import { assetSrc, mediosDeEstatua } from '@/lib/catalog/activos';
+import { armarPistas } from '@/lib/experiencia';
 import { getEstatua, getSiguienteEstatuaPublica } from '@/lib/supabase/queries';
 import VisitaTracker from './VisitaTracker';
 
@@ -46,7 +47,7 @@ export default async function EstatuaPage({ params }: PageProps) {
   if (!estatua) notFound();
 
   const siguiente = await getSiguienteEstatuaPublica(slug);
-  const audios = estatua.audios ?? [];
+  const audios = armarPistas(estatua.audios);
   const audioPrincipal = estatua.audio_url ?? audios.find((pista) => pista.url)?.url ?? null;
 
   return (
@@ -65,14 +66,7 @@ export default async function EstatuaPage({ params }: PageProps) {
             <h2 className="museum-title">La historia narrada.</h2>
             <div className="audio-vitrine">
               {audios.length ? (
-                <AudioTracks
-                  tracks={audios.map((pista) => ({
-                    titulo: pista.titulo,
-                    sub: pista.subtitulo,
-                    duracion: pista.duracion,
-                    url: pista.url,
-                  }))}
-                />
+                <AudioTracks tracks={audios} />
               ) : (
                 <p>Esta estatua todavía no tiene relatos cargados.</p>
               )}

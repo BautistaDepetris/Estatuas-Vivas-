@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { puedeActivarPista } from '@/lib/experiencia';
 import './BotonesAudio.css';
 
 /**
@@ -103,7 +104,7 @@ export function AudioTracks({ tracks }: AudioTracksProps) {
   }, [active, tracks]);
 
   const toggle = (i: number) => {
-    if (!tracks[i]?.url) return;
+    if (!puedeActivarPista(tracks[i]?.url)) return;
     setProgress(0);
     setActive((cur) => (cur === i ? null : i));
   };
