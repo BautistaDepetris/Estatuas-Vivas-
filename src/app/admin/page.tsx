@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GraficoQr } from '@/components/admin/GraficoQr';
 import { getAdminDashboardData } from '@/lib/supabase/queries';
 export const dynamic = 'force-dynamic';
 export default async function AdminDashboard() {
@@ -28,6 +29,7 @@ export default async function AdminDashboard() {
         </div>
       </header>
 
+      <GraficoQr />
       <section>
         {metricas.map((metrica, index) => (<article key={metrica.label}>
             <p>
