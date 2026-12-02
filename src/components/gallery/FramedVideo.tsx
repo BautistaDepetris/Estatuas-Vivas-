@@ -7,11 +7,14 @@ interface FramedVideoProps {
   src: string
   poster: string
   alt: string
+  captions?: string
+  captionsLang?: string
 }
 
-export function FramedVideo({ src, poster, alt }: FramedVideoProps) {
+export function FramedVideo({ src, poster, alt, captions, captionsLang = 'es' }: FramedVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [activo, setActivo] = useState(false)
+  const [cue, setCue] = useState('')
 
   async function reproducir() {
     setActivo(true)
@@ -20,6 +23,14 @@ export function FramedVideo({ src, poster, alt }: FramedVideoProps) {
     if (!video) return
     video.preload = 'none'
     video.src = src
+    const pista = video.textTracks[0]
+    if (pista) {
+      pista.mode = 'showing'
+      pista.oncuechange = () => {
+        const activa = pista.activeCues?.[0] as VTTCue | undefined
+        setCue(activa?.text ?? '')
+      }
+    }
     try {
       await video.play()
       if (video.requestFullscreen) await video.requestFullscreen()
@@ -39,8 +50,11 @@ export function FramedVideo({ src, poster, alt }: FramedVideoProps) {
   return (
     <div className="gold-frame" data-frame="gold">
       <div className="gold-frame__well">
-        <video ref={videoRef} className="frame-media" poster={poster} preload="none" playsInline controls />
+        <video ref={videoRef} className="frame-media" poster={poster} preload="none" playsInline controls>
+          {captions && <track kind="captions" src={captions} srcLang={captionsLang} label="Subtítulos" default />}
+        </video>
       </div>
     </div>
+    {cue && <p className="glass-caption" role="status">{cue}</p>}
   )
 }

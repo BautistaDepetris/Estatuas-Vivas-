@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { FramePhoto } from '@/components/gallery/FramePhoto';
 import { SiteFooter } from '@/components/gallery/SiteFooter';
 import { FramedVideo } from '@/components/gallery/FramedVideo';
-import { enlaceMapa, nombreVisible, posterDe, videoDe } from '@/lib/presentacion';
+import { enlaceMapa, nombreVisible, posterDe, subtitulosDe, videoDe } from '@/lib/presentacion';
 import { getEstatua, getSiguienteEstatuaPublica } from '@/lib/supabase/queries';
 import VisitaTracker from './VisitaTracker';
 
@@ -49,7 +49,7 @@ export default async function EstatuaPage({ params }: PageProps) {
       </header>
 
       {video ? (
-        <FramedVideo src={video} poster={poster} alt={nombre} />
+        <FramedVideo src={video} poster={poster} alt={nombre} captions={subtitulosDe(estatua.slug)} />
       ) : (
         <FramePhoto src={poster} alt={nombre} priority />
       )}
@@ -77,6 +77,7 @@ export default async function EstatuaPage({ params }: PageProps) {
           <div className="glass-card">
             <p>{nombre} cuenta su historia.</p>
             <audio controls preload="none" src={estatua.audio_url} style={{ width: '100%', marginTop: 12 }}>
+              <track kind="captions" src="/captions/audio-muestra.es.vtt" srcLang="es" label="Subtítulos" default />
               Tu navegador no reproduce este audio.
             </audio>
           </div>

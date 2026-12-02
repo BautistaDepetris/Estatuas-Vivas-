@@ -7,6 +7,11 @@ export function posterDe(slug: string, fallback?: string | null) {
   return fallback || '/posters/cura-brochero.jpg'
 }
 
+export function subtitulosDe(slug: string, idioma: 'es' | 'en' = 'es') {
+  if (slug === 'cura-brochero' || slug === 'san-lorenzo') return `/captions/${slug}.${idioma}.vtt`
+  return `/captions/audio-muestra.${idioma}.vtt`
+}
+
 export function videoDe(slug: string) {
   if (slug === 'cura-brochero' || slug === 'san-lorenzo') return `/videos/${slug}.mp4`
   return null
