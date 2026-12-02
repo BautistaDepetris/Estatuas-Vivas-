@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Fraunces, Outfit } from 'next/font/google';
+import { IdiomaProvider } from '@/components/gallery/Idioma';
 import './globals.css';
 
 const fraunces = Fraunces({
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-AR" className={`${fraunces.variable} ${outfit.variable}`}>
-      <body>{children}</body>
+      <body><IdiomaProvider>{children}</IdiomaProvider></body>
     </html>
   );
 }

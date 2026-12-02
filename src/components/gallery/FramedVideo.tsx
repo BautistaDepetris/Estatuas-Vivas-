@@ -9,9 +9,10 @@ interface FramedVideoProps {
   alt: string
   captions?: string
   captionsLang?: string
+  playLabel?: string
 }
 
-export function FramedVideo({ src, poster, alt, captions, captionsLang = 'es' }: FramedVideoProps) {
+export function FramedVideo({ src, poster, alt, captions, captionsLang = 'es', playLabel }: FramedVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [activo, setActivo] = useState(false)
   const [cue, setCue] = useState('')
@@ -41,7 +42,7 @@ export function FramedVideo({ src, poster, alt, captions, captionsLang = 'es' }:
 
   if (!activo) {
     return (
-      <button type="button" className="frame-hit" onClick={reproducir} aria-label={`Reproducir ${alt}`}>
+        <button type="button" className="frame-hit" onClick={reproducir} aria-label={playLabel ?? `Reproducir ${alt}`}>
         <FramePhoto src={poster} alt={alt} />
       </button>
     )

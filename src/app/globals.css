@@ -72,6 +72,27 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 .wordmark { text-align: center; margin-bottom: 22px; }
+.wordmark__row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.lang-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+.lang-toggle button {
+  min-width: 44px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+}
+.lang-toggle button[aria-pressed='true'] { background: #fff; color: var(--ink-dark); }
+
+.wordmark { text-align: center; margin-bottom: 22px; }
 .wordmark__title {
   color: var(--ink);
   font-family: var(--font-display);

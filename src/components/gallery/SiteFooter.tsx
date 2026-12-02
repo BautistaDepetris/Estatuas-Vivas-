@@ -1,10 +1,14 @@
+'use client'
+
 import Link from 'next/link'
+import { useIdioma } from './Idioma'
 
 export function SiteFooter() {
+  const { t } = useIdioma()
   return (
     <footer className="site-footer">
-      <p>San Lorenzo, Córdoba</p>
-      <Link href="/legal">Términos y condiciones</Link>
+      <p>{t('pueblo')}</p>
+      <Link href="/legal">{t('terminos')}</Link>
     </footer>
   )
 }

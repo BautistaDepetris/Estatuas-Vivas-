@@ -1,20 +1,21 @@
+'use client'
+
 import Link from 'next/link'
 import { FramePhoto } from './FramePhoto'
+import { PublicHeader, useIdioma } from './Idioma'
 
 export function HomeLanding({ imagen, alt }: { imagen: string; alt: string }) {
+  const { t } = useIdioma()
   return (
     <>
-      <header className="wordmark">
-        <p className="wordmark__title">ESTATUAS VIVAS</p>
-        <p className="wordmark__place">San Lorenzo</p>
-      </header>
+      <PublicHeader />
       <FramePhoto src={imagen} alt={alt} priority />
       <div className="hero-copy">
-        <h1 className="hero-title">Descubrí las estatuas vivas de San Lorenzo</h1>
-        <p className="hero-sub">Acercate, escaneá el QR y escuchá la historia de cada estatua.</p>
+        <h1 className="hero-title">{t('descubrir')}</h1>
+        <p className="hero-sub">{t('bajada')}</p>
       </div>
       <div className="cta-row">
-        <Link className="pill pill-glass" href="/galeria">Empezar</Link>
+        <Link className="pill pill-glass" href="/galeria">{t('empezar')}</Link>
       </div>
     </>
   )
