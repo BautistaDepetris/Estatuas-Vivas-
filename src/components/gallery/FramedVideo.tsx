@@ -49,13 +49,15 @@ export function FramedVideo({ src, poster, alt, captions, captionsLang = 'es', p
   }
 
   return (
-    <div className="gold-frame" data-frame="gold">
-      <div className="gold-frame__well">
-        <video ref={videoRef} className="frame-media" poster={poster} preload="none" playsInline controls>
-          {captions && <track kind="captions" src={captions} srcLang={captionsLang} label="Subtítulos" default />}
-        </video>
+    <>
+      <div className="gold-frame" data-frame="gold">
+        <div className="gold-frame__well">
+          <video ref={videoRef} className="frame-media" poster={poster} preload="none" playsInline controls>
+            {captions && <track kind="captions" src={captions} srcLang={captionsLang} label="Subtítulos" default />}
+          </video>
+        </div>
       </div>
-    </div>
-    {cue && <p className="glass-caption" role="status">{cue}</p>}
+      {cue && <p className="glass-caption" role="status">{cue}</p>}
+    </>
   )
 }
