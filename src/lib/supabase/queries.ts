@@ -33,7 +33,7 @@ function señalDeLectura(): AbortSignal {
     const timer = setTimeout(() => {
       if (controlador === vigente) vigente.abort()
     }, LIMITE_LECTURA_MS)
-    timer.unref?.()
+    if (!process.env.VITEST) timer.unref?.()
   }
   return controlador.signal
 }
