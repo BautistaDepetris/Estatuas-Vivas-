@@ -320,6 +320,17 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .admin-app nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.12); }
 .admin-app main { padding: 28px 22px 64px; overflow-x: auto; }
+.admin-app header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin-bottom: 18px; }
+.admin-app header a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 8px; }
+.admin-app main section:first-of-type { display: flex; flex-wrap: wrap; gap: 12px; }
+.admin-app article {
+  flex: 1 1 150px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.admin-app span + span { margin-left: 12px; }
 .admin-app h1 { font-size: 40px; margin-bottom: 8px; }
 .admin-app table { width: 100%; border-collapse: collapse; }
 .admin-app th, .admin-app td {
