@@ -11,14 +11,14 @@ interface FotoGaleria {
 const FOTOS_INICIALES: FotoGaleria[] = [
     {
         id: '1',
-        url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80',
+        url: '/posters/cura-brochero.jpg',
         titulo: 'Sierras al Atardecer',
         descripcion: 'Las sierras cordobesas en hora dorada.',
         categoria: 'Paisaje',
     },
     {
         id: '2',
-        url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+        url: '/posters/san-lorenzo.jpg',
         titulo: 'Caminos de Altura',
         descripcion: 'Senderos por las sierras.',
         categoria: 'Naturaleza',

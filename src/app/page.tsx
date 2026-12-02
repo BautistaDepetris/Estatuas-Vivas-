@@ -1,4 +1,5 @@
 import { HomeLanding } from '@/components/gallery/HomeLanding';
+import { SiteFooter } from '@/components/gallery/SiteFooter';
 import { posterDe } from '@/lib/presentacion';
 import { getTodasEstatuas } from '@/lib/supabase/queries';
 
@@ -14,6 +15,7 @@ export default async function HomePage() {
         imagen={posterDe(hero?.slug ?? 'cura-brochero', hero?.imagenes[0]?.url)}
         alt={hero?.nombre ?? 'Cura Brochero'}
       />
+      <SiteFooter />
     </main>
   );
 }

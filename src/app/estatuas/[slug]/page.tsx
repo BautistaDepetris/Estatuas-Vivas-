@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FramePhoto } from '@/components/gallery/FramePhoto';
+import { SiteFooter } from '@/components/gallery/SiteFooter';
 import { FramedVideo } from '@/components/gallery/FramedVideo';
 import { enlaceMapa, nombreVisible, posterDe, videoDe } from '@/lib/presentacion';
 import { getEstatua, getSiguienteEstatuaPublica } from '@/lib/supabase/queries';
@@ -105,6 +106,7 @@ export default async function EstatuaPage({ params }: PageProps) {
         </p>
       )}
 
+      <SiteFooter />
       <div className="dock-action">
         <a className="pill pill-light" href="#historia">Ver la historia</a>
         <a className="pill pill-glass" href={enlaceMapa(nombre)}>Cómo llegar</a>

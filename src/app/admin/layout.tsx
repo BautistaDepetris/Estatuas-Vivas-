@@ -7,6 +7,8 @@ const enlaces = [
   { href: '/admin', label: 'Dashboard', count: '' },
   { href: '/admin/estatuas', label: 'Estatuas', count: '02' },
   { href: '/admin/pagina-principal', label: 'Página principal', count: '' },
+  { href: '/admin/galeria', label: 'Galería', count: '' },
+  { href: '/admin/lugares', label: 'Lugares', count: '' },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

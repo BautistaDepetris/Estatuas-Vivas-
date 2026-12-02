@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BottomNav } from '@/components/gallery/BottomNav';
+import { SiteFooter } from '@/components/gallery/SiteFooter';
 import { ExploreTabs } from '@/components/gallery/ExploreTabs';
 import { FramePhoto } from '@/components/gallery/FramePhoto';
 import { nombreVisible, posterDe } from '@/lib/presentacion';
@@ -67,6 +68,7 @@ export default async function GaleriaPage() {
           </div>
         </section>
       )}
+      <SiteFooter />
       <BottomNav />
     </main>
   );

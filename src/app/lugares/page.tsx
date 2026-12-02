@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BottomNav } from '@/components/gallery/BottomNav';
+import { SiteFooter } from '@/components/gallery/SiteFooter';
 import { ExploreTabs } from '@/components/gallery/ExploreTabs';
 import { FramePhoto } from '@/components/gallery/FramePhoto';
 import { enlaceMapa } from '@/lib/presentacion';
@@ -69,6 +70,7 @@ export default async function LugaresPage() {
           ))}
         </div>
       </section>
+      <SiteFooter />
       <BottomNav />
     </main>
   );
