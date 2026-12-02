@@ -1,4 +1,4 @@
-// Datos de muestra: estatuas de Villa San Lorenzo, Córdoba.
+// Datos de muestra: estatuas de San Lorenzo, Córdoba.
 // Se usan cuando no hay conexión a Supabase configurada.
 
 import { Estatua } from '@/types'
@@ -155,7 +155,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       {
         titulo: 'Su Nombre en el Pueblo',
         texto:
-          'Villa San Lorenzo tomó su nombre de este mártir romano cuando los primeros pobladores eligieron a un patrono para la naciente comunidad.',
+          'San Lorenzo tomó su nombre de este mártir romano cuando los primeros pobladores eligieron a un patrono para la naciente comunidad.',
       },
       {
         titulo: 'Su Devoción',
@@ -207,7 +207,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       {
         url: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&q=80',
         titulo: 'Verde del Valle',
-        descripcion: 'El paisaje que rodea la vida cotidiana de Villa San Lorenzo.',
+        descripcion: 'El paisaje que rodea la vida cotidiana de San Lorenzo.',
         categoria: 'Naturaleza',
       },
       {
@@ -231,7 +231,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       },
       {
         nombre: 'Plaza Central',
-        descripcion: 'El corazón cívico de Villa San Lorenzo desde su fundación.',
+        descripcion: 'El corazón cívico de San Lorenzo desde su fundación.',
         categoria: 'Espacio Público',
       },
       {
@@ -247,6 +247,19 @@ export const ESTATUAS_MOCK: Estatua[] = [
     ],
   },
 ]
+
+const POSTERS: Record<string, string> = {
+  'cura-brochero': '/posters/cura-brochero.jpg',
+  'san-lorenzo': '/posters/san-lorenzo.jpg',
+}
+
+for (const estatua of ESTATUAS_MOCK) {
+  const propia = POSTERS[estatua.slug] ?? POSTERS['cura-brochero']
+  const otra = POSTERS[estatua.slug === 'san-lorenzo' ? 'cura-brochero' : 'san-lorenzo']
+  estatua.imagenes.forEach((imagen, indice) => {
+    imagen.url = indice % 2 === 0 ? propia : otra
+  })
+}
 
 // Obtiene la siguiente estatua en el recorrido circular.
 export function getSiguienteEstatua(slugActual: string): Estatua | null {
