@@ -151,6 +151,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   object-fit: contain;
   background: #16110c;
 }
+.voz-marco .frame-media { max-height: 46vh; }
 
 .glass-caption, video::cue {
   color: var(--ink);
