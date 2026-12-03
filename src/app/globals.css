@@ -260,12 +260,8 @@ video::cue {
 }
 
 .pill-oro {
-  position: fixed;
-  z-index: 21;
-  left: 50%;
-  bottom: 92px;
-  transform: translateX(-50%);
-  width: min(390px, calc(100% - 28px));
+  width: 100%;
+  margin-top: 14px;
   min-height: 52px;
   background: linear-gradient(#fff8e6, #e6c98a);
   color: #1c140e;
