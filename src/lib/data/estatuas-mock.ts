@@ -1,7 +1,7 @@
 // Datos de muestra: estatuas de San Lorenzo, Córdoba.
 // Se usan cuando no hay conexión a Supabase configurada.
 
-import { AUDIO_POR_ESTATUA } from '@/lib/audios'
+import { pistasDe } from '@/lib/audios'
 import { Estatua } from '@/types'
 
 export const ESTATUAS_MOCK: Estatua[] = [
@@ -11,7 +11,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
     nombre: 'Cura Brochero',
     subtitulo: 'Santo de los Caminos · 1840-1914',
     frase: 'La religión no se predica, se vive.',
-    audio_url: AUDIO_POR_ESTATUA['cura-brochero'],
+    audio_url: pistasDe('cura-brochero')[0]?.src ?? null,
     activa: true,
     orden: 1,
     visitas: 214,
@@ -132,7 +132,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
     nombre: 'San Lorenzo',
     subtitulo: 'Patrono del Pueblo · Mártir Romano',
     frase: 'Dame la gracia de saber sufrir.',
-    audio_url: AUDIO_POR_ESTATUA['san-lorenzo'],
+    audio_url: null,
     activa: true,
     orden: 2,
     visitas: 178,

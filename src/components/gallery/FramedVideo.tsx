@@ -102,8 +102,7 @@ export function FramedVideo({ src, poster, alt, captions, captionsLang = 'es', a
         </audio>
       )}
       {cue && <p className="glass-caption" role="status">{cue}</p>}
-      <button type="button" className="pill pill-oro" onClick={escuchar}>{t('escuchar')}</button>
-      {audioUrl && <p className="meta muestra-voz">{t('muestraVoz')}</p>}
+      {audioUrl && <button type="button" className="pill pill-oro" onClick={escuchar}>{t('escuchar')}</button>}
     </>
   )
 }
