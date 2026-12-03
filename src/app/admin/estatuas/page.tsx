@@ -1,10 +1,17 @@
 import Link from 'next/link';
 import FramedPainting from '@/components/estatua/FramedPainting';
-import { getTodasEstatuas } from '@/lib/supabase/queries';
+import { esLecturaDeMuestra, getTodasEstatuas } from '@/lib/supabase/queries';
+import { getSupabaseConfig } from '@/lib/supabase/url';
 export const dynamic = 'force-dynamic';
 export default async function AdminEstatuasPage() {
     const estatuas = await getTodasEstatuas();
+    const aviso = esLecturaDeMuestra(estatuas) && !!getSupabaseConfig();
     return (<section>
+      {aviso ? (
+        <p className="aviso-muestra" role="status">
+          Datos de muestra. La lectura de Supabase superó el tiempo de espera y este listado usa el catálogo local.
+        </p>
+      ) : null}
       <div>
         <div>
           <p>

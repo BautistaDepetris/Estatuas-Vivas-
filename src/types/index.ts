@@ -1,4 +1,4 @@
-// Tipos principales del proyecto Estatuas Vivas — Villa San Lorenzo
+// Tipos principales del proyecto Estatuas Vivas — San Lorenzo
 
 export interface Capitulo {
   titulo: string

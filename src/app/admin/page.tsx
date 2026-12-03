@@ -1,14 +1,20 @@
 import Link from 'next/link';
+import { GraficoQr } from '@/components/admin/GraficoQr';
 import { getAdminDashboardData } from '@/lib/supabase/queries';
 export const dynamic = 'force-dynamic';
 export default async function AdminDashboard() {
-    const { estatuas, totalImagenes, totalVisitas } = await getAdminDashboardData();
+    const { estatuas, totalImagenes, totalVisitas, esMuestra } = await getAdminDashboardData();
     const metricas = [
         { numero: totalVisitas.toLocaleString('es-AR'), label: 'Visitas QR', delta: '+18% vs julio' },
         { numero: String(totalImagenes).padStart(2, '0'), label: 'Fotos', delta: '+12 este mes' },
         { numero: String(estatuas.length).padStart(2, '0'), label: 'Estatuas', delta: '2 fichas activas' },
     ];
     return (<div>
+      {esMuestra && process.env.NEXT_PUBLIC_SUPABASE_URL ? (
+        <p className="aviso-muestra" role="status">
+          Datos de muestra. La lectura de Supabase superó el tiempo de espera y este panel usa el catálogo local.
+        </p>
+      ) : null}
       <header>
         <div>
           <p>
@@ -23,6 +29,7 @@ export default async function AdminDashboard() {
         </div>
       </header>
 
+      <GraficoQr />
       <section>
         {metricas.map((metrica, index) => (<article key={metrica.label}>
             <p>
