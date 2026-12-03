@@ -333,7 +333,21 @@ video::cue {
     radial-gradient(circle at 30% 40%, rgba(196, 176, 110, 0.28), transparent 42%),
     linear-gradient(165deg, #445036, #1a1611 72%);
 }
-.mapa-dibujo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa-real { height: 480px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
+.pin-oro {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6d2, #e6c98a 46%, #8a6428);
+  border: 2px solid #fff6df !important;
+  box-shadow: 0 0 14px rgba(230, 201, 138, 0.9);
+}
+.leaflet-control-zoom a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+}
+.leaflet-popup-content a.pill { margin-top: 8px; }
 .mapa-pin {
   position: absolute;
   transform: translate(-50%, -100%);
