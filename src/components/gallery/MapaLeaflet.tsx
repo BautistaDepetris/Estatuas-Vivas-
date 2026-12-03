@@ -22,9 +22,8 @@ export function MapaLeaflet() {
         [CENTRO_SAN_LORENZO.lat, CENTRO_SAN_LORENZO.lng],
         CENTRO_SAN_LORENZO.zoom,
       )
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
         maxZoom: 19,
       }).addTo(instancia)
       const icono = L.divIcon({ className: 'pin-oro', iconSize: [22, 22], iconAnchor: [11, 11] })

@@ -259,8 +259,12 @@ video::cue {
 }
 
 .pill-oro {
-  width: 100%;
-  margin-top: 14px;
+  position: fixed;
+  z-index: 21;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  width: min(390px, calc(100% - 28px));
   min-height: 52px;
   background: linear-gradient(#fff8e6, #e6c98a);
   color: #1c140e;
@@ -334,6 +338,7 @@ video::cue {
     linear-gradient(165deg, #445036, #1a1611 72%);
 }
 .mapa-real { height: 480px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
+.mapa-real .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.95); }
 .pin-oro {
   width: 22px;
   height: 22px;

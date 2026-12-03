@@ -20,8 +20,8 @@ export function MapaVista() {
       <h1 className="hero-title" style={{ fontSize: 42 }}>{t('mapa')}</h1>
       <p className="lede">
         {lang === 'en'
-          ? 'San Lorenzo, San Alberto, Córdoba. OpenStreetMap tiles, no paid key.'
-          : 'San Lorenzo, San Alberto, Córdoba. Mosaicos de OpenStreetMap, sin clave de pago.'}
+          ? 'San Lorenzo, San Alberto, Córdoba. OpenStreetMap, darkened, no API key.'
+          : 'San Lorenzo, San Alberto, Córdoba. OpenStreetMap en oscuro, sin clave.'}
       </p>
       <MapaLeaflet />
       <SiteFooter />
