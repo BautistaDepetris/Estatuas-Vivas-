@@ -27,7 +27,6 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
           alt={actual.nombre}
           captions={subtitulosDe(estatua.slug, lang)}
           captionsLang={lang}
-          playLabel={`${t('reproducir')} ${actual.nombre}`}
         />
       ) : (
         <FramePhoto src={poster} alt={actual.nombre} priority />

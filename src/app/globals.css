@@ -246,6 +246,14 @@ video::cue {
   font-weight: 600;
 }
 .pill-light { background: #fff; color: var(--ink-dark); }
+.pill-oro {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 52px;
+  background: linear-gradient(#fff8e6, #e6c98a);
+  color: #1c140e;
+  font-size: 18px;
+}
 .pill-glass { color: var(--ink); border-color: var(--line); }
 .pill-block { width: 100%; margin-top: 14px; }
 

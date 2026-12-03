@@ -40,6 +40,7 @@ const UI = {
     legal3: 'Las imágenes y los videos se usan para contar la historia del pueblo. No está permitido copiarlos para otro fin sin autorización de la Comuna.',
     idioma: 'Idioma',
     reproducir: 'Reproducir',
+    escuchar: '🔊 Escuchar',
   },
   en: {
     empezar: 'Begin',
@@ -77,6 +78,7 @@ const UI = {
     legal3: 'The images and videos tell the story of the town. Copying them for another purpose needs the Commune’s permission.',
     idioma: 'Language',
     reproducir: 'Play',
+    escuchar: '🔊 Listen',
   },
 } as const
 
