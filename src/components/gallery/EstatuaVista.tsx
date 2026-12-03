@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { pistasDe } from '@/lib/audios'
 import { traducirEstatua } from '@/lib/i18n'
 import { enlaceMapa, posterDe, subtitulosDe, videoDe } from '@/lib/presentacion'
 import type { Estatua } from '@/types'
@@ -15,8 +16,6 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
   const proxima = siguiente ? traducirEstatua(siguiente, lang) : null
   const poster = posterDe(estatua.slug, estatua.imagenes[0]?.url)
   const video = videoDe(estatua.slug)
-  const pista = lang === 'en' ? '/captions/audio-muestra.en.vtt' : '/captions/audio-muestra.es.vtt'
-
   return (
     <main className="screen">
       <PublicHeader back="/galeria" />
@@ -27,8 +26,7 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
           alt={actual.nombre}
           captions={subtitulosDe(estatua.slug, lang)}
           captionsLang={lang}
-          audioUrl={estatua.audio_url}
-          audioCaptions={pista}
+          pistas={pistasDe(estatua.slug)}
         />
       ) : (
         <FramePhoto src={poster} alt={actual.nombre} priority />

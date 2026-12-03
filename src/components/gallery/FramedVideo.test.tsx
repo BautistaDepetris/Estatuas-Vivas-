@@ -9,7 +9,7 @@ it('el video arranca solo y el botón Escuchar está visible', () => {
       poster="/posters/cura-brochero.jpg"
       alt="Cura Brochero"
       captions="/captions/cura-brochero.es.vtt"
-      audioUrl="/audio/brochero/presentacion.mp3"
+      pistas={[{ titulo: 'Presentación', sub: 'Cura Brochero', duracion: '0:37', src: '/audio/brochero/presentacion.mp3' }]}
     />,
   )
 

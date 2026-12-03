@@ -254,7 +254,56 @@ video::cue {
     inset 0 0 0 1px rgba(255, 244, 214, 0.75),
     inset 0 0 0 5px #6d5224;
 }
-.muestra-voz { margin-top: 8px; text-align: center; font-size: 12px; }
+.baudio { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.baudio-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  overflow: hidden;
+  text-align: left;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.baudio-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: #1c140e;
+  background: linear-gradient(#fff8e6, #e6c98a);
+}
+.baudio-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.baudio-ti { font-family: var(--font-display); font-size: 18px; }
+.baudio-sub, .baudio-dur { font-size: 12px; color: var(--ink-dim); }
+.baudio-tri {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent currentColor;
+  margin-left: 2px;
+}
+.baudio-pause { display: flex; gap: 4px; }
+.baudio-pause i { width: 3px; height: 14px; background: currentColor; display: block; }
+.baudio-eq { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.baudio-eq i { width: 3px; height: 14px; background: var(--gold); display: block; animation: baudio-eq 900ms ease-in-out infinite; }
+.baudio-eq i:nth-child(2) { animation-delay: 120ms; }
+.baudio-eq i:nth-child(3) { animation-delay: 240ms; }
+.baudio-eq i:nth-child(4) { animation-delay: 80ms; }
+.baudio-eq i:nth-child(5) { animation-delay: 200ms; }
+@keyframes baudio-eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+.baudio-prog { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  .baudio-eq i { animation: none; height: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .voz-marco { transform: none !important; }
 }
