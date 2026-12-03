@@ -12,9 +12,9 @@ it('el video arranca solo y el botón Escuchar está visible', () => {
     />,
   )
 
-  expect(html).toContain('autoplay')
+  expect(html).toContain('autoPlay')
   expect(html).toContain('muted')
-  expect(html).toContain('playsinline')
+  expect(html).toContain('playsInline')
   expect(html).toContain('loop')
   expect(html).toContain('🔊 Escuchar')
   expect(html).toContain('default')
