@@ -27,6 +27,8 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
           alt={actual.nombre}
           captions={subtitulosDe(estatua.slug, lang)}
           captionsLang={lang}
+          audioUrl={estatua.audio_url}
+          audioCaptions={pista}
         />
       ) : (
         <FramePhoto src={poster} alt={actual.nombre} priority />
@@ -46,18 +48,6 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
           ))}
         </div>
       </section>
-      {estatua.audio_url && (
-        <section>
-          <h2 className="section-label">{t('audio')}</h2>
-          <div className="glass-card">
-            <p>{actual.nombre} {t('audioCuenta')}</p>
-            <audio controls preload="none" src={estatua.audio_url} style={{ width: '100%', marginTop: 12 }}>
-              <track kind="captions" src={pista} srcLang={lang} label={t('audio')} default />
-              {t('audioFallo')}
-            </audio>
-          </div>
-        </section>
-      )}
       <section>
         <h2 className="section-label">{t('cercanos')}</h2>
         {actual.lugares.length ? (

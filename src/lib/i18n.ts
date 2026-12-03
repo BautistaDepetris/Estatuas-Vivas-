@@ -41,6 +41,7 @@ const UI = {
     idioma: 'Idioma',
     reproducir: 'Reproducir',
     escuchar: '🔊 Escuchar',
+    muestraVoz: 'Audio de muestra. No es una grabación real.',
   },
   en: {
     empezar: 'Begin',
@@ -79,6 +80,7 @@ const UI = {
     idioma: 'Language',
     reproducir: 'Play',
     escuchar: '🔊 Listen',
+    muestraVoz: 'Sample audio. This is not a real recording.',
   },
 } as const
 

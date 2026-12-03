@@ -246,6 +246,18 @@ video::cue {
   font-weight: 600;
 }
 .pill-light { background: #fff; color: var(--ink-dark); }
+.voz-marco { --voz: 0; }
+.voz-marco.gold-frame {
+  box-shadow:
+    0 0 calc(16px + var(--voz) * 40px) rgba(230, 201, 138, calc(0.3 + var(--voz) * 0.6)),
+    inset 0 0 0 1px rgba(255, 244, 214, 0.75),
+    inset 0 0 0 5px #6d5224;
+}
+.muestra-voz { margin-top: 8px; text-align: center; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .voz-marco { transform: none !important; }
+}
+
 .pill-oro {
   width: 100%;
   margin-top: 14px;
