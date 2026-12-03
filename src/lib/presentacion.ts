@@ -17,6 +17,4 @@ export function videoDe(slug: string) {
   return null
 }
 
-export function enlaceMapa(nombre: string) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nombre}, San Lorenzo, Córdoba`)}`
-}
+export { enlaceDeEstatua as enlaceMapa } from '@/lib/coordenadas'

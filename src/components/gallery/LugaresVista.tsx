@@ -1,7 +1,7 @@
 'use client'
 
 import { traducirLugar } from '@/lib/i18n'
-import { enlaceMapa } from '@/lib/presentacion'
+import { enlaceDeLugar } from '@/lib/coordenadas'
 import type { LugarPueblo } from '@/lib/supabase/queries'
 import { BottomNav } from './BottomNav'
 import { ExploreTabs } from './ExploreTabs'
@@ -32,7 +32,7 @@ export function LugaresVista({ lugares }: { lugares: LugarPueblo[] }) {
                 </div>
                 {lugar.imagen_url && <FramePhoto src={lugar.imagen_url} alt={visible.nombre} />}
                 <p className="lede">{visible.descripcion}</p>
-                <a className="pill pill-glass pill-block" href={enlaceMapa(visible.nombre)}>{t('comoLlegar')}</a>
+                <a className="pill pill-glass pill-block" href={enlaceDeLugar(lugar.nombre)}>{t('comoLlegar')}</a>
               </article>
             )
           })}

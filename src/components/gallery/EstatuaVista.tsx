@@ -70,7 +70,7 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
       <SiteFooter />
       <div className="dock-action">
         <a className="pill pill-light" href="#historia">{t('verLaHistoria')}</a>
-        <a className="pill pill-glass" href={enlaceMapa(actual.nombre)}>{t('comoLlegar')}</a>
+        <a className="pill pill-glass" href={enlaceMapa(estatua.slug)}>{t('comoLlegar')}</a>
       </div>
     </main>
   )
