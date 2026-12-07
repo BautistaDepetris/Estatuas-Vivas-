@@ -1,5 +1,5 @@
 export function nombreVisible(estatua: { slug: string; nombre: string }) {
-  return estatua.slug === 'san-lorenzo' ? 'San Lorenzo mártir' : estatua.nombre
+  return estatua.slug === 'san-lorenzo' ? 'San Lorenzo' : estatua.nombre
 }
 
 export function posterDe(slug: string, fallback?: string | null) {

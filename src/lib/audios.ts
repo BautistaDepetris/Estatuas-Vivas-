@@ -1,5 +1,5 @@
 // Audios reales de Cura Brochero. Para cambiar un archivo, reemplazá `src`.
-// Duraciones medidas del mp3 (mono, 64 kbps). San Lorenzo mártir no tiene audio.
+// Duraciones medidas del mp3 (mono, 64 kbps). San Lorenzo no tiene audio.
 
 export interface PistaAudio {
   titulo: string

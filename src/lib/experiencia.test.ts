@@ -9,7 +9,7 @@ it('pasa la historia al inglés de muestra y conserva el nombre en español', ()
 
   expect(brochero.frase).toContain('Sample translation')
   expect(brochero.capitulos[0].titulo).toBe('His origins')
-  expect(lorenzo.nombre).toBe('San Lorenzo mártir')
+  expect(lorenzo.nombre).toBe('San Lorenzo')
 })
 
 it('suma la visita de un QR en el último día de la serie', () => {

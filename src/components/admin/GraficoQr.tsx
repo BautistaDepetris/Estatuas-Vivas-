@@ -6,7 +6,7 @@ import { fusionarQr, muestraQr, serieQr, totalQr, type RegistroQr } from '@/lib/
 const CLAVE = 'ev-qr-visitas'
 const NOMBRES: Record<string, string> = {
   'cura-brochero': 'Cura Brochero',
-  'san-lorenzo': 'San Lorenzo mártir',
+  'san-lorenzo': 'San Lorenzo',
 }
 
 export function GraficoQr() {
