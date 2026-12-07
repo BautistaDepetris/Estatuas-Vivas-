@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import './BotonVolver.css';
 
 /**
  * BotonVolver — Botones "Volver atrás" del sistema "San Lorenzo".
@@ -68,7 +67,7 @@ export default function BotonVolver({
   titulo = '',
   className = '',
 }: BotonVolverProps) {
-  // 06 · Barra de detalle (header full-width)
+  const clase = `pill pill-glass ${className}`.trim();
   if (variant === 'bar') {
     return (
       <div className="topbar">
@@ -105,16 +104,10 @@ export default function BotonVolver({
   }
 
   // 01/02/03/07 · ghost / ghost-dark / solid / outline
-  const base =
-    variant === 'ghost' ? 'b-ghost'
-    : variant === 'ghost-dark' ? 'b-ghost dark'
-    : variant === 'outline' ? 'b-outline'
-    : 'b-solid';
-
   return (
-    <Clickable href={href} onClick={onClick} className={`${base} ${className}`.trim()}>
-      <span className="arw">←</span>
-      <span className="lbl">{label}</span>
+    <Clickable href={href} onClick={onClick} className={clase}>
+      <span aria-hidden="true">← </span>
+      {label}
     </Clickable>
   );
 }

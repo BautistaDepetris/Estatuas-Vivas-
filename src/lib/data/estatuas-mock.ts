@@ -1,6 +1,8 @@
-// Datos de muestra: estatuas de Villa San Lorenzo, Córdoba.
+// Datos de muestra: estatuas de San Lorenzo, Córdoba.
 // Se usan cuando no hay conexión a Supabase configurada.
 
+import { pistasDe } from '@/lib/audios'
+import { lugaresDeSanto } from '@/lib/lugares'
 import { Estatua } from '@/types'
 
 export const ESTATUAS_MOCK: Estatua[] = [
@@ -10,7 +12,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
     nombre: 'Cura Brochero',
     subtitulo: 'Santo de los Caminos · 1840-1914',
     frase: 'La religión no se predica, se vive.',
-    audio_url: null,
+    audio_url: pistasDe('cura-brochero')[0]?.src ?? null,
     activa: true,
     orden: 1,
     visitas: 214,
@@ -155,7 +157,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       {
         titulo: 'Su Nombre en el Pueblo',
         texto:
-          'Villa San Lorenzo tomó su nombre de este mártir romano cuando los primeros pobladores eligieron a un patrono para la naciente comunidad.',
+          'San Lorenzo tomó su nombre de este mártir romano cuando los primeros pobladores eligieron a un patrono para la naciente comunidad.',
       },
       {
         titulo: 'Su Devoción',
@@ -207,7 +209,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       {
         url: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&q=80',
         titulo: 'Verde del Valle',
-        descripcion: 'El paisaje que rodea la vida cotidiana de Villa San Lorenzo.',
+        descripcion: 'El paisaje que rodea la vida cotidiana de San Lorenzo.',
         categoria: 'Naturaleza',
       },
       {
@@ -231,7 +233,7 @@ export const ESTATUAS_MOCK: Estatua[] = [
       },
       {
         nombre: 'Plaza Central',
-        descripcion: 'El corazón cívico de Villa San Lorenzo desde su fundación.',
+        descripcion: 'El corazón cívico de San Lorenzo desde su fundación.',
         categoria: 'Espacio Público',
       },
       {
@@ -247,6 +249,30 @@ export const ESTATUAS_MOCK: Estatua[] = [
     ],
   },
 ]
+
+const POSTERS: Record<string, string> = {
+  'cura-brochero': '/posters/cura-brochero.jpg',
+  'san-lorenzo': '/posters/san-lorenzo.jpg',
+}
+
+for (const estatua of ESTATUAS_MOCK) {
+  const propia = POSTERS[estatua.slug] ?? POSTERS['cura-brochero']
+  const otra = POSTERS[estatua.slug === 'san-lorenzo' ? 'cura-brochero' : 'san-lorenzo']
+  estatua.imagenes.forEach((imagen, indice) => {
+    imagen.url = indice % 2 === 0 ? propia : otra
+  })
+  const propios = lugaresDeSanto(estatua.slug)
+  if (propios.length) {
+    estatua.lugares = propios.map((lugar) => ({
+      nombre: lugar.nombre,
+      descripcion: lugar.descripcion,
+      categoria: lugar.categoria,
+      imagen_url: lugar.imagen,
+      lat: lugar.lat,
+      lng: lugar.lng,
+    }))
+  }
+}
 
 // Obtiene la siguiente estatua en el recorrido circular.
 export function getSiguienteEstatua(slugActual: string): Estatua | null {

@@ -13,20 +13,31 @@ export async function POST(_request: Request, { params }: RouteProps) {
     return NextResponse.json({ ok: true, mock: true })
   }
 
-  const { data: estatua, error: selectError } = await supabase
-    .from('estatuas')
-    .select('id, visitas')
-    .eq('slug', slug)
-    .single()
+  let data: { id: string; visitas: number | null } | null = null
+  let selectError: { message?: string } | null = null
 
-  if (selectError || !estatua) {
+  try {
+    const lectura = await supabase
+      .from('estatuas')
+      .select('id, visitas')
+      .eq('slug', slug)
+      .abortSignal(AbortSignal.timeout(1500))
+      .single()
+    data = lectura.data
+    selectError = lectura.error
+  } catch {
+    return NextResponse.json({ ok: true, mock: true })
+  }
+
+  if (selectError || !data) {
     return NextResponse.json({ error: 'No se encontró la estatua.' }, { status: 404 })
   }
 
   const { error: updateError } = await supabase
     .from('estatuas')
-    .update({ visitas: (estatua.visitas ?? 0) + 1 })
-    .eq('id', estatua.id)
+    .update({ visitas: (data.visitas ?? 0) + 1 })
+    .eq('id', data.id)
+    .abortSignal(AbortSignal.timeout(1500))
 
   if (updateError) {
     return NextResponse.json({ error: updateError.message }, { status: 500 })

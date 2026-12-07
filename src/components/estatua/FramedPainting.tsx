@@ -24,7 +24,7 @@ const frameStyle: CSSProperties = {
 const imageStyle: CSSProperties = {
   display: 'block',
   height: 'auto',
-  objectFit: 'cover',
+  objectFit: 'contain',
   width: '100%',
 }
 

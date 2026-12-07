@@ -26,7 +26,7 @@ const LUGARES_INICIALES: LugarPueblo[] = [
     {
         id: '3',
         nombre: 'Plaza Central',
-        descripcion: 'El corazon civico de Villa San Lorenzo desde su fundacion.',
+        descripcion: 'El corazón cívico de San Lorenzo desde su fundación.',
         categoria: 'Espacio Publico',
         imagen_url: '',
     },
