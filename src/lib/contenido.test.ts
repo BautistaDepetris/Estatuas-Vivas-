@@ -14,7 +14,10 @@ it('el archivo no reutiliza las fotos de las estatuas', () => {
 })
 
 it('cada lugar arma Cómo llegar con sus coordenadas o con el centro', () => {
-  const capilla = LUGARES_BROCHERO[0]
+  const basilica = LUGARES_BROCHERO[0]
+  expect(basilica.nombre).toBe('Santuario / Basílica del Santo Cura Brochero')
+  expect(enlaceDelLugar(basilica)).toBe('https://www.google.com/maps/dir/?api=1&destination=-31.7055266,-65.0187228')
+  const capilla = LUGARES_SAN_LORENZO[0]
   expect(capilla.nombre).toBe('Capilla de San Lorenzo')
   expect(enlaceDelLugar(capilla)).toBe('https://www.google.com/maps/dir/?api=1&destination=-31.667635,-65.016684')
 

@@ -15,15 +15,15 @@ export interface LugarDato {
 
 export const LUGARES_BROCHERO: LugarDato[] = [
   {
-    id: 'capilla-san-lorenzo',
-    nombre: 'Capilla de San Lorenzo',
-    nombreEn: 'San Lorenzo Chapel',
-    descripcion: 'Capilla de San Lorenzo, Av. Cura Brochero, X5893 San Lorenzo, Córdoba, Argentina.',
-    descripcionEn: 'San Lorenzo Chapel, Av. Cura Brochero, X5893 San Lorenzo, Córdoba, Argentina.',
+    id: 'basilica-brochero',
+    nombre: 'Santuario / Basílica del Santo Cura Brochero',
+    nombreEn: 'Sanctuary and Basilica of Cura Brochero',
+    descripcion: 'Nuestra Señora del Tránsito, en Villa Cura Brochero, Córdoba.',
+    descripcionEn: 'Our Lady of the Transit, in Villa Cura Brochero, Córdoba.',
     categoria: 'Patrimonio Religioso',
-    imagen: '/lugares/capilla.webp',
-    lat: -31.667635,
-    lng: -65.016684,
+    imagen: '/lugares/basilica.webp',
+    lat: -31.7055266,
+    lng: -65.0187228,
   },
   {
     id: 'camino-sierras',
@@ -61,6 +61,17 @@ export const LUGARES_BROCHERO: LugarDato[] = [
 ]
 
 export const LUGARES_SAN_LORENZO: LugarDato[] = [
+  {
+    id: 'capilla-san-lorenzo',
+    nombre: 'Capilla de San Lorenzo',
+    nombreEn: 'San Lorenzo Chapel',
+    descripcion: 'Capilla de San Lorenzo, Av. Cura Brochero, X5893 San Lorenzo, Córdoba, Argentina.',
+    descripcionEn: 'San Lorenzo Chapel, Av. Cura Brochero, X5893 San Lorenzo, Córdoba, Argentina.',
+    categoria: 'Patrimonio Religioso',
+    imagen: '/lugares/capilla.webp',
+    lat: -31.667635,
+    lng: -65.016684,
+  },
   {
     id: 'iglesia-san-lorenzo',
     nombre: 'Iglesia San Lorenzo',
