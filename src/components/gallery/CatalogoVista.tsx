@@ -1,7 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import { ARCHIVO } from '@/lib/archivo'
 import { traducirEstatua } from '@/lib/i18n'
+import { NOTAS } from '@/lib/notas'
 import type { GaleriaItem } from '@/lib/supabase/queries'
 import { posterDe } from '@/lib/presentacion'
 import type { Estatua } from '@/types'
@@ -49,19 +51,25 @@ export function CatalogoVista({ estatuas, imagenes }: { estatuas: Estatua[]; ima
       {imagenes.length > 0 && (
         <section>
           <h2 className="section-label">{t('archivo')}</h2>
+          <p className="nota-muni">{NOTAS.archivo[lang]}</p>
           <div className="stack">
-            {imagenes.map((imagen) => (
-              <article className="glass-card" key={imagen.id}>
-                <div className="card-head">
-                  <div>
-                    <h2>{imagen.titulo}</h2>
-                    <p>{imagen.categoria}</p>
+            {imagenes.map((imagen) => {
+              const ficha = ARCHIVO.find((item) => item.id === imagen.id)
+              const titulo = lang === 'en' ? ficha?.tituloEn ?? imagen.titulo : imagen.titulo
+              const descripcion = lang === 'en' ? ficha?.descripcionEn ?? imagen.descripcion : imagen.descripcion
+              return (
+                <article className="glass-card" key={imagen.id}>
+                  <div className="card-head">
+                    <div>
+                      <h2>{titulo}</h2>
+                      <p>{imagen.categoria}</p>
+                    </div>
                   </div>
-                </div>
-                <FramePhoto src={imagen.url} alt={imagen.titulo} />
-                <p className="lede">{imagen.descripcion}</p>
-              </article>
-            ))}
+                  <FramePhoto src={imagen.url} alt={titulo} />
+                  <p className="lede">{descripcion}</p>
+                </article>
+              )
+            })}
           </div>
         </section>
       )}

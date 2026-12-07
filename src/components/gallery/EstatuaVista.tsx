@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import { pistasDe } from '@/lib/audios'
 import { traducirEstatua } from '@/lib/i18n'
-import { enlaceMapa, posterDe, subtitulosDe, videoDe } from '@/lib/presentacion'
+import { lugaresDeSanto, enlaceDelLugar } from '@/lib/lugares'
+import { NOTAS } from '@/lib/notas'
+import { posterDe, subtitulosDe, videoDe } from '@/lib/presentacion'
 import type { Estatua } from '@/types'
 import { SiteFooter } from './SiteFooter'
 import { FramePhoto } from './FramePhoto'
@@ -48,15 +50,23 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
       </section>
       <section>
         <h2 className="section-label">{t('cercanos')}</h2>
+        <p className="nota-muni">{NOTAS.estatua[lang]}</p>
         {actual.lugares.length ? (
           <div className="stack">
-            {actual.lugares.map((lugar, indice) => (
-              <article className="glass-card" key={`${lugar.nombre}-${indice}`}>
-                <h2 style={{ fontSize: 26 }}>{lugar.nombre}</h2>
-                <p className="meta">{lugar.categoria}</p>
-                <p className="lede">{lugar.descripcion}</p>
-              </article>
-            ))}
+            {actual.lugares.map((lugar, indice) => {
+              const ficha = lugaresDeSanto(estatua.slug).find((item) => item.nombre === lugar.nombre)
+              const nombre = lang === 'en' ? ficha?.nombreEn ?? lugar.nombre : lugar.nombre
+              const descripcion = lang === 'en' ? ficha?.descripcionEn ?? lugar.descripcion : lugar.descripcion
+              return (
+                <article className="glass-card" key={`${lugar.nombre}-${indice}`}>
+                  {lugar.imagen_url && <FramePhoto src={lugar.imagen_url} alt={nombre} />}
+                  <h2 style={{ fontSize: 26, marginTop: 12 }}>{nombre}</h2>
+                  <p className="meta">{lugar.categoria}</p>
+                  <p className="lede">{descripcion}</p>
+                  <a className="pill pill-glass pill-block" href={enlaceDelLugar({ lat: lugar.lat ?? null, lng: lugar.lng ?? null })}>{t('comoLlegar')}</a>
+                </article>
+              )
+            })}
           </div>
         ) : (
           <p>{t('sinLugares')}</p>
@@ -70,7 +80,6 @@ export function EstatuaVista({ estatua, siguiente }: { estatua: Estatua; siguien
       <SiteFooter />
       <div className="dock-action">
         <a className="pill pill-light" href="#historia">{t('verLaHistoria')}</a>
-        <a className="pill pill-glass" href={enlaceMapa(estatua.slug)}>{t('comoLlegar')}</a>
       </div>
     </main>
   )

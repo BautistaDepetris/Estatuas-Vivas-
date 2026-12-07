@@ -2,6 +2,7 @@
 // Se usan cuando no hay conexión a Supabase configurada.
 
 import { pistasDe } from '@/lib/audios'
+import { lugaresDeSanto } from '@/lib/lugares'
 import { Estatua } from '@/types'
 
 export const ESTATUAS_MOCK: Estatua[] = [
@@ -260,6 +261,17 @@ for (const estatua of ESTATUAS_MOCK) {
   estatua.imagenes.forEach((imagen, indice) => {
     imagen.url = indice % 2 === 0 ? propia : otra
   })
+  const propios = lugaresDeSanto(estatua.slug)
+  if (propios.length) {
+    estatua.lugares = propios.map((lugar) => ({
+      nombre: lugar.nombre,
+      descripcion: lugar.descripcion,
+      categoria: lugar.categoria,
+      imagen_url: lugar.imagen,
+      lat: lugar.lat,
+      lng: lugar.lng,
+    }))
+  }
 }
 
 // Obtiene la siguiente estatua en el recorrido circular.

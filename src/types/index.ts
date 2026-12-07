@@ -17,6 +17,8 @@ export interface Lugar {
   descripcion: string
   categoria: string
   imagen_url?: string | null
+  lat?: number | null
+  lng?: number | null
 }
 
 export interface Estatua {

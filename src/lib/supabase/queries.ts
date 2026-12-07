@@ -4,7 +4,9 @@ import 'server-only'
 // Sin variables de entorno no hay red: se usan los datos de muestra.
 // Con variables, toda la lectura de este proceso comparte un tope de 1,5 s.
 
+import { ARCHIVO } from '@/lib/archivo'
 import { ESTATUAS_MOCK } from '@/lib/data/estatuas-mock'
+import { LUGARES_PUEBLO } from '@/lib/lugares'
 import { Estatua, EstatuaImagen, Lugar } from '@/types'
 import { createClient } from './server'
 import { getSupabaseConfig } from './url'
@@ -224,18 +226,25 @@ function ordenarPorOrden<T>(items: T[] | null | undefined): T[] {
 }
 
 function getGaleriaMock(): GaleriaItem[] {
-  return ESTATUAS_MOCK.flatMap((estatua) => estatua.imagenes)
-    .slice(0, 8)
-    .map((item, index) => ({ id: `mock-galeria-${index}`, ...item, orden: index }))
+  return ARCHIVO.map((item, index) => ({
+    id: item.id,
+    url: item.url,
+    titulo: item.titulo,
+    descripcion: item.descripcion,
+    categoria: item.categoria,
+    orden: index,
+  }))
 }
 
 function getLugaresPuebloMock(): LugarPueblo[] {
-  return ESTATUAS_MOCK.flatMap((estatua) => estatua.lugares)
-    .slice(0, 6)
-    .map((item, index) => ({
-      id: `mock-lugar-pueblo-${index}`,
-      ...item,
-      imagen_url: null,
-      orden: index,
-    }))
+  return LUGARES_PUEBLO.map((item, index) => ({
+    id: item.id,
+    nombre: item.nombre,
+    descripcion: item.descripcion,
+    categoria: item.categoria,
+    imagen_url: item.imagen,
+    lat: item.lat,
+    lng: item.lng,
+    orden: index,
+  }))
 }

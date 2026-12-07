@@ -365,6 +365,13 @@ video::cue {
   letter-spacing: 0.04em;
 }
 .lede { margin-top: 10px; font-size: 16px; }
+.nota-muni {
+  margin: 8px 0 14px;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.4;
+}
 .section-label {
   margin: 26px 0 10px;
   color: var(--gold);
